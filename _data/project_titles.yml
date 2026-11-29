@@ -23,7 +23,7 @@ MCTF:
 
 k-plane-drawing:
   title: "k-Plane Graph Drawing Solver"
-  description: "Straight-line graph drawings that minimise the maximum number of crossings per edge (k-planarity). Two approximation algorithms with proven guarantees (Fiedler-ordered circular layout, recursive separator drawing) plus a minimax-aware simulated annealing post-processor, with a report covering scaling and ablation experiments."
+  description: "Homework for CSC_52062_EP Algorithmic Geometry (École Polytechnique). Straight-line graph drawings that minimise the maximum number of crossings per edge (k-planarity): two approximation algorithms with proven guarantees (Fiedler-ordered circular layout, recursive separator drawing) plus a minimax-aware simulated annealing post-processor, with a report covering scaling and ablation experiments."
   image: "/assets/img/projects/k-plane-drawing.svg"
   category: "Algorithms"
 
