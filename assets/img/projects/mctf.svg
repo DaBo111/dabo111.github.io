@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Capture-the-flag boat</title>
+  <path fill="#0683FF" d="M37 11 C48 5 58 17 70 11 C74 9 78 9 82 10 V37 C78 36 74 36 70 38 C58 44 48 32 37 38 Z"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M33 66 V9"/>
+  <path fill="#0683FF" d="M10 64 H88 L76 79 H22 Z"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="5" d="M6 91 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
+</svg>

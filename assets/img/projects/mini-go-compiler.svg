@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Compiler from source code to a chip</title>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" d="M24 14 C16 14 14 18 14 26 V40 C14 46 11 50 6 50 C11 50 14 54 14 60 V74 C14 82 16 86 24 86"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" d="M27 50 H44 M37 42 L45 50 L37 58"/>
+  <rect fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" x="54" y="30" width="36" height="40" rx="6"/>
+  <rect fill="#0683FF" x="64" y="42" width="16" height="16" rx="2"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M63 30 V22 M72 30 V22 M81 30 V22 M63 70 V78 M72 70 V78 M81 70 V78 M90 40 H96 M90 50 H96 M90 60 H96"/>
+</svg>

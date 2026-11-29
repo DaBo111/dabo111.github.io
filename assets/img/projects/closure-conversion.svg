@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Lambda inside a shield</title>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" d="M50 6 L86 18 V46 C86 70 70 86 50 94 C30 86 14 70 14 46 V18 Z"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" d="M35 25 C40 25 43 27.5 45 33 L62 74 M50 45 L37 74"/>
+</svg>

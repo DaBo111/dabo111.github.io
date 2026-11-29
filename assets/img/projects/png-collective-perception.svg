@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Robot swarm agreeing on a name</title>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M18 60 L50 55 M50 55 L82 60 M18 60 L33 86 M33 86 L67 86 M67 86 L82 60 M50 55 L33 86 M50 55 L67 86"/>
+  <circle fill="#0683FF" cx="18" cy="60" r="8.5"/>
+  <circle fill="#0683FF" cx="50" cy="55" r="8.5"/>
+  <circle fill="#0683FF" cx="82" cy="60" r="8.5"/>
+  <circle fill="#0683FF" cx="33" cy="86" r="8.5"/>
+  <circle fill="#0683FF" cx="67" cy="86" r="8.5"/>
+  <path fill="#0683FF" fill-rule="evenodd" d="M34 6 H66 C71 6 74 9 74 14 V28 C74 33 71 36 66 36 H58 L50 45 L46 36 H34 C29 36 26 33 26 28 V14 C26 9 29 6 34 6 Z M34.4 21 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0 Z M46.4 21 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0 Z M58.4 21 a3.6 3.6 0 1 0 7.2 0 a3.6 3.6 0 1 0 -7.2 0 Z"/>
+</svg>

@@ -7,72 +7,12 @@
 </p>
 
 {% comment %}
-  Desktop and tablets: one card per organisation, linked by a vertical rail.
-{% endcomment %}
-<ol class="timeline-rail">
-  {% for entry in site.data.timeline %}
-    {% assign logo_src = '/assets/img/' | append: entry.logo | prepend: site.baseurl %}
-    <li class="rail-item" data-aos="fade-up">
-      <div class="rail-node">
-        {% if entry.logo %}
-          <img src="{{ logo_src }}" alt="" loading="lazy">
-        {% endif %}
-      </div>
-      <div class="rail-card">
-        <div class="rail-head">
-          <h3 class="rail-org">
-            <a href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.name }}</a>
-            {%- for other in entry.also %}
-              <span class="rail-sep">·</span>
-              <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
-            {%- endfor %}
-          </h3>
-          <span class="rail-date">{{ entry.date | replace: ' - ', ' – ' }}</span>
-        </div>
-        <ul class="rail-roles">
-          {% for role in entry.roles %}
-            <li class="rail-role">
-              <div class="rail-role-line">
-                <span class="rail-role-title"><strong>{{ role.title }}</strong>{% if role.topic %} <span class="rail-sep">·</span> {{ role.topic }}{% endif %}</span>
-                {% if role.date and entry.roles.size > 1 %}
-                  <span class="rail-role-date">{{ role.date | replace: ' - ', ' – ' }}</span>
-                {% endif %}
-              </div>
-              {% if role.awards %}
-                <div class="award-badges">
-                  {% for award in role.awards %}
-                    {% assign award_name = award.name | default: award %}
-                    {% if award.url %}
-                      <a class="award-badge" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
-                    {% else %}
-                      <span class="award-badge"><span aria-hidden="true">★</span> {{ award_name }}</span>
-                    {% endif %}
-                  {% endfor %}
-                </div>
-              {% endif %}
-              {% if role.details %}
-                <p class="rail-role-details">{{ role.details }}</p>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-        {% if entry.tags %}
-          <div class="tag-wrapper">
-            {% for tag in entry.tags %}
-              <span class="tag neumorphism-card">{{ tag }}</span>
-            {% endfor %}
-          </div>
-        {% endif %}
-      </div>
-    </li>
-  {% endfor %}
-</ol>
-
-{% comment %}
-  Phones: education on the left, experience on the right, along a shared time axis
-  with the newest month at the top. Each grid row is one month, so a card covers
-  exactly the months of its role(s). A row grows when a short role needs room for
-  its text, so very short roles take a little more height than their share.
+  Education on the left, experience on the right, along a shared time axis with the
+  newest month at the top. Each grid row is one month, so a card covers exactly the
+  months of its role(s). A row grows when a short role needs room for its text, so
+  very short roles take a little more height than their share.
+  From 600px wide the cards show everything; narrower phones get compact cards
+  (see the Timeline styles in _sass/main.scss).
   Months are counted from year 0 (year * 12 + month - 1), so later means larger.
 {% endcomment %}
 {%- assign tl_now = site.time | date: '%Y' | times: 12 -%}
@@ -136,32 +76,57 @@
             {%- assign tl_to = tl_parts[0] | times: 12 | plus: tl_m | minus: 1 -%}
           {%- else -%}
             {%- assign tl_to = tl_now -%}
-          {%- endif %}
+          {%- endif -%}
+          {%- assign card_tags = '' | split: '' -%}
+          {%- for role in group.items -%}
+            {%- if role.tags -%}{%- assign card_tags = card_tags | concat: role.tags -%}{%- endif -%}
+          {%- endfor -%}
+          {%- assign card_tags = card_tags | uniq -%}
+          {%- assign lane_date = first_role.date | default: entry.date %}
           <div class="lane-card lane-{{ lane_type }}" style="grid-row: {{ tl_top | minus: tl_to | plus: 1 }} / {{ tl_top | minus: tl_from | plus: 2 }}" data-aos="fade-up">
-            <div class="lane-org">
-              {% if entry.logo %}
-                <img src="{{ logo_src }}" alt="" loading="lazy">
-              {% endif %}
-              <a href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.short | default: entry.name }}</a>
-              {%- for other in entry.also %}
-                <span class="lane-sep">·</span>
-                <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
-              {%- endfor %}
+            <div class="lane-head">
+              <div class="lane-org">
+                {% if entry.logo %}
+                  <img src="{{ logo_src }}" alt="" loading="lazy">
+                {% endif %}
+                <a class="lane-name-full" href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.name }}</a>
+                <a class="lane-name-short" href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.short | default: entry.name }}</a>
+                {%- for other in entry.also %}
+                  <span class="lane-sep">·</span>
+                  <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
+                {%- endfor %}
+              </div>
+              {% comment %} Keep "Apr 2026" together so a narrow card wraps after the dash {% endcomment %}
+              <span class="lane-date">{{ lane_date | replace: ' - ', '|' | replace: ' ', '&nbsp;' | replace: '|', ' – ' }}</span>
             </div>
             {% for role in group.items %}
-              <span class="lane-role">{{ role.short | default: role.title }}</span>
-              {% for award in role.awards %}
-                {% assign award_name = award.name | default: award %}
-                {% if award.url %}
-                  <a class="lane-award" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
-                {% else %}
-                  <span class="lane-award"><span aria-hidden="true">★</span> {{ award_name }}</span>
-                {% endif %}
-              {% endfor %}
+              <div class="lane-role">
+                <span class="lane-role-full"><strong>{{ role.title }}</strong>{% if role.topic %} <span class="lane-sep">·</span> {{ role.topic }}{% endif %}</span>
+                <span class="lane-role-short">{{ role.short | default: role.title }}</span>
+              </div>
+              {% if role.awards %}
+                <div class="award-badges">
+                  {% for award in role.awards %}
+                    {% assign award_name = award.name | default: award %}
+                    {% if award.url %}
+                      <a class="award-badge" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
+                    {% else %}
+                      <span class="award-badge"><span aria-hidden="true">★</span> {{ award_name }}</span>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+              {% if role.details %}
+                <p class="lane-details">{{ role.details }}</p>
+              {% endif %}
             {% endfor %}
-            {% comment %} Keep "Apr 2026" together so a narrow card wraps after the dash {% endcomment %}
-            {% assign lane_date = first_role.date | default: entry.date %}
-            <span class="lane-date">{{ lane_date | replace: ' - ', '|' | replace: ' ', '&nbsp;' | replace: '|', ' – ' }}</span>
+            {% if card_tags.size > 0 %}
+              <div class="tag-wrapper">
+                {% for tag in card_tags %}
+                  <span class="tag neumorphism-card">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
           </div>
         {%- endfor -%}
       {%- endfor -%}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>A car keeping a safe distance from the car ahead</title>
+  <g transform="translate(1 42) scale(1.4)">
+    <path fill="#0683FF" fill-rule="evenodd" d="M0 16 V12 C0 10 1 9 3 8.5 L9 7.5 L14 2 C15 1 16.5 0.5 18 0.5 H26 C27.5 0.5 28.8 1 29.8 2 L34 7 L36 7.6 C37.3 8 38 9 38 10.5 V16 C38 17 37.3 17.6 36.4 17.6 H1.6 C0.7 17.6 0 17 0 16 Z M15.5 3 L11.8 7.2 H19 V3 Z M21 3 V7.2 H31.5 L27.8 3.3 Z"/>
+    <circle fill="#0683FF" cx="9" cy="18" r="4.6"/>
+    <circle fill="#0683FF" cx="29" cy="18" r="4.6"/>
+  </g>
+  <g transform="translate(80 42) scale(1.4)">
+    <path fill="#0683FF" fill-rule="evenodd" d="M0 16 V12 C0 10 1 9 3 8.5 L9 7.5 L14 2 C15 1 16.5 0.5 18 0.5 H26 C27.5 0.5 28.8 1 29.8 2 L34 7 L36 7.6 C37.3 8 38 9 38 10.5 V16 C38 17 37.3 17.6 36.4 17.6 H1.6 C0.7 17.6 0 17 0 16 Z M15.5 3 L11.8 7.2 H19 V3 Z M21 3 V7.2 H31.5 L27.8 3.3 Z"/>
+    <circle fill="#0683FF" cx="9" cy="18" r="4.6"/>
+    <circle fill="#0683FF" cx="29" cy="18" r="4.6"/>
+  </g>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5" d="M60.7 50.8 A7 7 0 0 1 60.7 61.2 M65.4 45.6 A14 14 0 0 1 65.4 66.4"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="1 6" d="M4 82 H96"/>
+</svg>

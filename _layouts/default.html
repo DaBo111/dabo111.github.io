@@ -190,11 +190,11 @@
         {%if site.show_research_card %}
           <li><a href="#research" class="nav-link">Research</a></li>
         {% endif %}
-        {%if site.show_skills_card %}
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-        {% endif %}
         {%if site.show_opensource_card %}
           <li><a href="#opensource" class="nav-link">Projects</a></li>
+        {% endif %}
+        {%if site.show_skills_card %}
+          <li><a href="#skills" class="nav-link">Skills</a></li>
         {% endif %}
         {%if site.show_blogs_card %}
           <li><a href="#blogs" class="nav-link">Blogs</a></li>
@@ -228,14 +228,14 @@
         {% include section-research.html %}
       </section>
     {% endif %}
-    {%if site.show_skills_card %}
-      <section id="skills" class="card neumorphism-card-big">
-        {% include section-skills.html %}
-      </section>
-    {% endif %}
     {%if site.show_opensource_card %}
       <section id="opensource" class="card neumorphism-card-big">
         {% include section-opensource.html %}
+      </section>
+    {% endif %}
+    {%if site.show_skills_card %}
+      <section id="skills" class="card neumorphism-card-big">
+        {% include section-skills.html %}
       </section>
     {% endif %}
     {%if site.show_blogs_card %}

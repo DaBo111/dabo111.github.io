@@ -1,53 +1,50 @@
 # One entry per organisation, newest first.
-# Desktop shows one card per entry on a vertical rail.
-# Phones show two lanes (education | experience) along a shared time axis, newest at
-# the top, where each card stretches over the months from its role's from to its to.
+# The timeline has two lanes (education | experience) along a shared time axis, newest
+# at the top, where each card stretches over the months from its role's from to its to.
+# From 600px wide, cards show everything; narrower phones get compact cards with the
+# organisation, short role title, awards and dates only.
 #
 # > name: Name of the organisation
-# > short: Shorter name for the narrow phone cards (optional, defaults to name)
+# > short: Shorter name for the compact phone cards (optional, defaults to name)
 # > url: Link for the name
 # > also: Other organisations shown next to the name, each with a name and url (optional)
 # > logo: Path to logo image (relative to assets/img/) - optional
-# > date: Overall time span, shown in the card header
-# > tags: Keywords shown at the bottom of the desktop card
+# > date: Overall time span as text, shown when a role has no date of its own
 # > roles: What you did there, in the order you want them listed
 #   > title: Role or degree
-#   > topic: What it was about, shown after the title on desktop (optional)
-#   > short: Shorter title for phones (optional, defaults to title)
-#   > type: education or experience (picks the lane on phones)
-#   > from: First month, as "YYYY-MM" (where the card starts on the phone time axis)
+#   > topic: What it was about, shown after the title (optional)
+#   > short: Shorter title for the compact phone cards (optional, defaults to title)
+#   > type: education or experience (picks the lane)
+#   > from: First month, as "YYYY-MM" (where the card starts on the time axis)
 #   > to: Last month as "YYYY-MM", or present (optional, defaults to present)
-#   > date: Time span of this role as text (optional, shown when the entry has several roles)
+#   > date: Time span of this role as text (optional, defaults to the entry's date)
 #   > awards: Awards for this role, shown as gold badges (optional). Each is a short name,
 #     or a name with a url to make the badge a link
-#   > details: An extra line shown on desktop only (optional)
+#   > details: An extra line, hidden on compact phone cards (optional)
+#   > tags: Keywords shown at the bottom of the card, hidden on compact phone cards (optional)
 #
-# On phones, roles of one organisation with the same lane, from and to share a card.
-# Roles in the same lane should not overlap in time, or their phone cards would overlap.
+# Roles of one organisation with the same lane, from and to share a card.
+# Roles in the same lane should not overlap in time, or their cards would overlap.
 
 # Example of a timeline entry
 # - name: airbnb
 #   url: https://example.com/
 #   logo: "airbnb-logo.svg"
 #   date: Sep 2019 - Present
-#   tags:
-#     - React
-#     - Ruby
 #   roles:
 #     - title: Fullstack Developer
 #       topic: Payments team
 #       type: experience
 #       from: "2019-09"
 #       to: present
+#       tags:
+#         - React
+#         - Ruby
 
 - name: Télécom Paris
   url: https://www.telecom-paris.fr/en/home
   logo: "telecom-paris-logo.svg"
   date: Apr 2026 - Aug 2026
-  tags:
-    - Model Checking
-    - Stochastic Logics
-    - Multi-Agent Systems
   roles:
     - title: Research Intern
       topic: Formal Verification of Multi-Agent Systems
@@ -58,6 +55,10 @@
         - name: Prix de l'AX
           url: https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony
       details: Research visit to the University of Aberdeen (Jul 2026). Graded 20/20.
+      tags:
+        - Model Checking
+        - Stochastic Logics
+        - Multi-Agent Systems
 
 - name: École Polytechnique
   # &shy; is a soft hyphen: narrow phone cards may break the long word there
@@ -68,11 +69,6 @@
       url: https://www.ip-paris.fr/en
   logo: "polytechnique-logo.svg"
   date: 2025 - Present
-  tags:
-    - Theoretical Computer Science
-    - Formal Methods
-    - Multi-Agent Systems
-    - Applied Mathematics
   roles:
     # September is assumed for the start of the academic year
     - title: MPRI
@@ -80,22 +76,21 @@
       type: education
       from: "2025-09"
       to: present
+      tags:
+        - Theoretical Computer Science
+        - Applied Mathematics
     - title: PhD Track in Data & AI
       type: education
       from: "2025-09"
       to: present
+      tags:
+        - Formal Methods
+        - Multi-Agent Systems
 
 - name: Samotics
   url: https://samotics.com/about
   logo: "samotics-logo.jpeg"
   date: Nov 2024 - Aug 2025
-  tags:
-    - Machine Learning
-    - Anomaly Detection
-    - MLflow
-    - Data Analysis
-    - Data Visualization
-    - Signal Processing
   roles:
     - title: Data Scientist
       topic: ML Anomaly Detection on Motor Electrical Time Series
@@ -103,26 +98,26 @@
       from: "2025-02"
       to: "2025-08"
       date: Feb 2025 - Aug 2025
+      tags:
+        - Machine Learning
+        - Anomaly Detection
+        - MLflow
     - title: Data Analyst Intern
       topic: Electrical Signature Analysis
       type: experience
       from: "2024-11"
       to: "2025-01"
       date: Nov 2024 - Jan 2025
+      tags:
+        - Data Analysis
+        - Data Visualization
+        - Signal Processing
 
 - name: Vrije Universiteit Amsterdam
   short: VU Amsterdam
   url: https://vu.nl/
   logo: "vu-amsterdam-logo.svg"
   date: 2021 - 2024
-  tags:
-    - Swarm Intelligence
-    - Collective Perception
-    - Machine Learning
-    - Multi-Agent Systems
-    - Computational Intelligence
-    - Automata & Complexity
-    - Python
   roles:
     # September to July is assumed for the academic years
     - title: B.Sc. Artificial Intelligence
@@ -136,9 +131,18 @@
         - name: Honours Programme
           url: https://vu.nl/en/education/more-about/honours-programme-faculty-of-science
       details: Thesis (9.5/10) on collective perception in robot swarms, published at WIVACE 2024.
+      tags:
+        - Swarm Intelligence
+        - Collective Perception
     - title: Teaching Assistant
       topic: Mini-lectures, workgroups and grading in 7 BSc AI courses (part-time)
       type: experience
       from: "2022-09"
       to: "2024-07"
       date: Sep 2022 - Jul 2024
+      tags:
+        - Machine Learning
+        - Multi-Agent Systems
+        - Computational Intelligence
+        - Automata & Complexity
+        - Python

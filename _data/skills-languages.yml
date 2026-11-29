@@ -14,6 +14,9 @@
 - name: OCaml
   weight: 5
 
+- name: Agda
+  weight: 5
+
 - name: Rocq
   weight: 4
 

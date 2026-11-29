@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Graph drawing with crossings</title>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M50 15 L85.2 40.6 M50 15 L71.7 81.9 M50 15 L28.3 81.9 M50 15 L14.8 40.6 M85.2 40.6 L71.7 81.9 M85.2 40.6 L28.3 81.9 M85.2 40.6 L14.8 40.6 M71.7 81.9 L28.3 81.9 M71.7 81.9 L14.8 40.6 M28.3 81.9 L14.8 40.6"/>
+  <circle fill="#0683FF" cx="50" cy="15" r="7.5"/>
+  <circle fill="#0683FF" cx="85.2" cy="40.6" r="7.5"/>
+  <circle fill="#0683FF" cx="71.7" cy="81.9" r="7.5"/>
+  <circle fill="#0683FF" cx="28.3" cy="81.9" r="7.5"/>
+  <circle fill="#0683FF" cx="14.8" cy="40.6" r="7.5"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>DNA double helix</title>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M36.6 13 H63.4 M38.4 40 H61.6 M35 50 H65 M38.4 60 H61.6 M36.6 87 H63.4"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5" d="M30 6 C30 28 70 28 70 50 S30 72 30 94"/>
+  <path fill="none" stroke="#0683FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5" d="M70 6 C70 28 30 28 30 50 S70 72 70 94"/>
+</svg>

@@ -405,7 +405,7 @@ function updateActiveNavLink() {
     return;
   }
 
-  const sections =['landing', 'about', 'timeline', 'research', 'skills', 'opensource', 'blogs', 'contact'];
+  const sections =['landing', 'about', 'timeline', 'research', 'opensource', 'skills', 'blogs', 'contact'];
   const scrollPos = window.scrollY + 150;
   const windowHeight = window.innerHeight;
   const documentHeight = document.documentElement.scrollHeight;
@@ -457,7 +457,7 @@ function initResearchFiltering() {
         const itemYear = item.getAttribute('data-year');
         
         if (selectedYear === 'all' || itemYear === selectedYear) {
-          item.style.display = 'block';
+          item.style.display = ''; // back to the card's own CSS display
           item.classList.remove('hidden');
           // Re-trigger AOS animation
           if (item.getAttribute('data-aos')) {
@@ -531,7 +531,7 @@ function initBlogsFiltering() {
         const itemCategory = item.getAttribute('data-category');
         
         if (selectedCategory === 'all' || itemCategory === selectedCategory) {
-          item.style.display = 'block';
+          item.style.display = ''; // back to the card's own CSS display
           item.classList.remove('hidden');
           // Re-trigger AOS animation
           if (item.getAttribute('data-aos')) {

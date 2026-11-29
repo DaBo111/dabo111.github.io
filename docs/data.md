@@ -58,25 +58,27 @@ Example of a dev tool:
 
 ## timeline.yml
 
-One entry per organisation, newest first. On desktop and tablets (768px wide and up), each entry is a card on a vertical rail. On phones, the roles are split into two lanes (education and experience) along a shared time axis, newest at the top. Each phone card stretches over the months from its role's `from` to its `to`, so roles in the same lane should not overlap in time. Roles of one organisation with the same lane, `from` and `to` share a card. A very short role takes a little more height than its share of the axis, so its text fits.
+One entry per organisation, newest first. The timeline has two lanes, education on the left and experience on the right, along a shared time axis with the newest month at the top. Each card stretches over the months from its role's `from` to its `to`, so roles in the same lane should not overlap in time. Roles of one organisation with the same lane, `from` and `to` share a card. A very short role takes a little more height than its share of the axis, so its text fits.
+
+From 600px wide, cards show everything: the full names and titles, topics, awards, details and tags. Narrower phones get compact cards with the short name, the short title, awards and dates.
 
 * `name`: Name of the university or work place
-* `short`: Shorter name for the narrow phone cards (optional, defaults to `name`)
+* `short`: Shorter name for the compact phone cards (optional, defaults to `name`)
 * `url`: Link for the name
 * `also`: Other organisations shown next to the name, each with a `name` and `url` (optional)
 * `logo`: Path to a logo image, relative to `assets/img/` (optional)
-* `date`: Overall time span, shown in the card header
-* `tags`: List of keywords shown at the bottom of the desktop card
+* `date`: Overall time span as text, shown when a role has no `date` of its own
 * `roles`: What you did there, in the order you want them listed. Each role has:
   * `title`: Role or degree
-  * `topic`: What it was about, shown after the title on desktop (optional)
-  * `short`: Shorter title for phones (optional, defaults to `title`)
-  * `type`: `education` or `experience`, which picks the lane on phones
-  * `from`: First month, as `"YYYY-MM"` in quotes, where the card starts on the phone time axis
+  * `topic`: What it was about, shown after the title (optional)
+  * `short`: Shorter title for the compact phone cards (optional, defaults to `title`)
+  * `type`: `education` or `experience`, which picks the lane
+  * `from`: First month, as `"YYYY-MM"` in quotes, where the card starts on the time axis
   * `to`: Last month as `"YYYY-MM"`, or `present` (optional, defaults to `present`)
-  * `date`: Time span of this role as text, shown when the entry has several roles (optional)
+  * `date`: Time span of this role as text (optional, defaults to the entry's `date`)
   * `awards`: Awards for this role, shown as gold badges (optional). Each is either a short name, or a `name` with a `url` to make the badge a link
-  * `details`: An extra line shown on desktop only (optional)
+  * `details`: An extra line, hidden on compact phone cards (optional)
+  * `tags`: List of keywords shown at the bottom of the card, hidden on compact phone cards (optional)
 
 Example of a timeline entry:
 
@@ -85,15 +87,15 @@ Example of a timeline entry:
   url: https://example.com/
   logo: "airbnb-logo.svg"
   date: Sep 2019 - Present
-  tags:
-    - React
-    - Ruby
   roles:
     - title: Fullstack Developer
       topic: Payments team
       type: experience
       from: "2019-09"
       to: present
+      tags:
+        - React
+        - Ruby
 ```
 
 ## awards.yml

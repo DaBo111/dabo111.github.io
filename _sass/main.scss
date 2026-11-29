@@ -319,17 +319,6 @@ $primary-color: #2563eb;
     }
   }
   
-  .projects-wrapper {
-    justify-content: center;
-    padding: 0 1rem;
-    
-    > * {
-      width: 100% !important;
-      max-width: none !important;
-      margin: 0.75rem 0;
-    }
-  }
-  
   .research-filters {
     padding: 0 1rem;
     gap: 0.5rem;
@@ -1509,102 +1498,160 @@ a.award-badge {
 
 /* Timeline Section */
 
-// Desktop and tablets: one card per organisation, linked by a vertical rail.
-// Phones: two lanes (education | experience) along a shared axis of start years,
-// in the media query at the end of this section.
+// Two lanes, education on the left and experience on the right, along a shared time
+// axis with the newest month at the top (see _includes/section-timeline.html).
+// From 600px wide the cards show everything; narrower phones get compact cards.
 
-.timeline-rail {
-  list-style: none;
-  margin: 2rem auto 0;
-  max-width: 52rem;
-  padding: 0;
+.timeline-lanes {
+  margin-top: 1.5rem;
 }
 
-.rail-item {
-  padding-left: 4.25rem;
+.lanes-head,
+.lanes-grid {
+  column-gap: 0.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr);
+}
+
+.lanes-head {
+  align-items: end;
+  margin-bottom: 0.9rem;
+}
+
+.lanes-label {
+  background: rgba($primary-color, 0.15);
+  border-radius: 6px;
+  color: $primary-color;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+}
+
+.lanes-label-education {
+  justify-self: end;
+}
+
+.lanes-label-experience {
+  justify-self: start;
+}
+
+// One row per month. A row only grows past the minimum when a card needs room
+// for its text.
+.lanes-grid {
+  grid-auto-rows: minmax(0.55rem, auto);
   position: relative;
 
-  & + .rail-item {
-    margin-top: 1.25rem;
-  }
-
-  // Connector from this logo down to the next one
-  &:not(:last-child)::before {
-    background: rgba($primary-color, 0.45);
-    bottom: -1.6rem;
+  // The time axis, fading out below the oldest month
+  &::before {
+    background: linear-gradient(
+      to bottom,
+      rgba($primary-color, 0.45) calc(100% - 2rem),
+      rgba($primary-color, 0) 100%
+    );
+    bottom: 0;
     content: "";
-    left: 1.5rem;
+    left: 50%;
     margin-left: -1px;
     position: absolute;
-    top: 3.35rem;
+    top: 0;
     width: 2px;
   }
 }
 
-.rail-node {
+// A year's band of rows: label in the middle, tick where the year ends
+.lanes-year {
   align-items: center;
-  background: #fff;
-  border: 2px solid rgba($primary-color, 0.55);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgba($primary-color, 0.12), 0 4px 12px rgba(0, 0, 0, 0.25);
-  box-sizing: border-box;
   display: flex;
-  height: 3rem;
+  grid-column: 2;
   justify-content: center;
-  left: 0;
-  overflow: hidden;
-  position: absolute;
-  top: 0.35rem;
-  width: 3rem;
+  position: relative;
+  z-index: 1;
 
-  img {
-    height: 72%;
-    object-fit: contain;
-    width: 72%;
+  &::before {
+    background: rgba($primary-color, 0.7);
+    content: "";
+    height: 2px;
+    left: 50%;
+    margin-left: -0.45rem;
+    position: absolute;
+    top: -1px;
+    width: 0.9rem;
+  }
+
+  span {
+    background: #262626;
+    border: 1px solid rgba($primary-color, 0.55);
+    border-radius: 999px;
+    display: inline-block;
+    font-family: $font-family-numbers;
+    font-size: 0.8rem;
+    line-height: 1;
+    padding: 0.3rem 0.5rem 0.2rem;
   }
 }
 
-.rail-card {
+// Each card stretches over its months; the margin keeps back-to-back roles apart.
+// No transition here: the cards carry the AOS fade-in, which needs its own.
+.lane-card {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  border-radius: 14px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  padding: 1.1rem 1.4rem 1.2rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0.2rem 0;
+  min-width: 0;
+  padding: 0.85rem 1.1rem 1rem;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
     border-color: rgba($primary-color, 0.35);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    transform: translateY(-2px);
+  }
+
+  &.lane-education {
+    grid-column: 1;
+  }
+
+  &.lane-experience {
+    grid-column: 3;
   }
 
   .tag-wrapper {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.9rem;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
   }
 
   .tag {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     margin: 0;
-    padding: 0.3rem 0.6rem;
+    padding: 0.25rem 0.55rem;
   }
 }
 
-.rail-head {
+.lane-head {
   align-items: baseline;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.15rem 0.75rem;
   justify-content: space-between;
 }
 
-.rail-org {
-  font-size: 1.15rem;
+.lane-org {
+  font-size: 1.05rem;
+  font-weight: $font-weight-strong;
   line-height: 1.35;
-  margin: 0;
+
+  img {
+    background: #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 1.6rem;
+    margin-right: 0.45rem;
+    object-fit: contain;
+    padding: 2px;
+    vertical-align: -0.45rem;
+    width: 1.6rem;
+  }
 
   a {
     color: $text-color;
@@ -1616,45 +1663,30 @@ a.award-badge {
   }
 }
 
+// The short names and titles are for the compact phone cards
+.lane-name-short,
+.lane-role-short {
+  display: none;
+}
+
 // The separators have real spaces around them, so lines can wrap there
-.rail-sep,
 .lane-sep {
   color: rgba($text-color, 0.4);
   font-weight: normal;
   margin: 0 0.15em;
 }
 
-.rail-date,
-.rail-role-date {
+.lane-date {
   color: rgba($text-color, 0.65);
   font-family: $font-family-numbers;
+  font-size: 0.85rem;
   white-space: nowrap;
 }
 
-.rail-date {
-  font-size: 0.95rem;
-}
-
-.rail-roles {
-  list-style: none;
-  margin: 0.6rem 0 0;
-  padding: 0;
-}
-
-.rail-role + .rail-role {
-  margin-top: 0.45rem;
-}
-
-.rail-role-line {
-  align-items: baseline;
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-}
-
-.rail-role-title {
+.lane-role {
   color: rgba($text-color, 0.8);
   line-height: 1.5;
+  margin-top: 0.45rem;
 
   strong {
     color: $text-color;
@@ -1662,175 +1694,136 @@ a.award-badge {
   }
 }
 
-.rail-role-date {
-  font-size: 0.85rem;
-}
-
-.rail-role-details {
+.lane-details {
   color: rgba($text-color, 0.65);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.5;
-  margin: 0.15rem 0 0;
+  margin: 0.2rem 0 0;
 }
 
-.timeline-lanes {
-  display: none;
-}
-
+// Below 768px, give the lanes the section's side padding
 @media only screen and (max-width: 767.98px) {
   #timeline.card {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
+}
 
-  .timeline-rail {
-    display: none;
-  }
-
-  .timeline-lanes {
-    display: block;
-    margin-top: 1.5rem;
-  }
-
+// Phones narrower than 600px: compact cards with the organisation, short role
+// title, awards and dates only
+@media only screen and (max-width: 599.98px) {
   .lanes-head,
   .lanes-grid {
     column-gap: 0.35rem;
-    display: grid;
     grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
   }
 
-  .lanes-head {
-    align-items: end;
-    margin-bottom: 0.9rem;
-  }
-
   .lanes-label {
-    background: rgba($primary-color, 0.15);
-    border-radius: 6px;
-    color: $primary-color;
     font-size: 0.75rem;
-    font-weight: 500;
     padding: 0.2rem 0.5rem;
   }
 
-  .lanes-label-education {
-    justify-self: end;
-  }
-
-  .lanes-label-experience {
-    justify-self: start;
-  }
-
-  // One row per month, newest at the top (see section-timeline.html). A row
-  // only grows past the minimum when a card needs room for its text.
   .lanes-grid {
     grid-auto-rows: minmax(0.45rem, auto);
-    position: relative;
-
-    // The time axis, fading out below the oldest month
-    &::before {
-      background: linear-gradient(
-        to bottom,
-        rgba($primary-color, 0.45) calc(100% - 2rem),
-        rgba($primary-color, 0) 100%
-      );
-      bottom: 0;
-      content: "";
-      left: 50%;
-      margin-left: -1px;
-      position: absolute;
-      top: 0;
-      width: 2px;
-    }
   }
 
-  // A year's band of rows: label in the middle, tick where the year ends
-  .lanes-year {
-    align-items: center;
-    display: flex;
-    grid-column: 2;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-
-    &::before {
-      background: rgba($primary-color, 0.7);
-      content: "";
-      height: 2px;
-      left: 50%;
-      margin-left: -0.45rem;
-      position: absolute;
-      top: -1px;
-      width: 0.9rem;
-    }
-
-    span {
-      background: #262626;
-      border: 1px solid rgba($primary-color, 0.55);
-      border-radius: 999px;
-      display: inline-block;
-      font-family: $font-family-numbers;
-      font-size: 0.78rem;
-      line-height: 1;
-      padding: 0.3rem 0.45rem 0.2rem;
-    }
+  .lanes-year span {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.45rem 0.2rem;
   }
 
-  // Each card stretches over its months; the margin keeps back-to-back roles apart
   .lane-card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     margin: 0.15rem 0;
-    min-width: 0;
     padding: 0.55rem 0.6rem;
+
+    &.lane-education {
+      text-align: right;
+    }
   }
 
-  .lane-card.lane-education {
-    grid-column: 1;
-  }
-
-  .lane-card.lane-experience {
-    grid-column: 3;
-  }
-
-  .lane-org,
-  .lane-role {
-    hyphens: auto;
-    overflow-wrap: break-word;
+  .lane-head {
+    display: block;
   }
 
   .lane-org {
     display: flow-root;
     font-size: 0.88rem;
-    font-weight: $font-weight-strong;
+    hyphens: auto;
     line-height: 1.3;
+    overflow-wrap: break-word;
 
     // The logo sits on the side facing the axis; the name wraps under it
     img {
-      background: #fff;
-      border-radius: 50%;
-      box-sizing: border-box;
       float: left;
       height: 1.3rem;
       margin: 0 0.35rem 0.1rem 0;
-      object-fit: contain;
-      padding: 2px;
+      vertical-align: baseline;
       width: 1.3rem;
-    }
-
-    a {
-      color: $text-color;
     }
   }
 
-  .lane-education {
-    text-align: right;
+  .lane-education .lane-org img {
+    float: right;
+    margin: 0 0 0.1rem 0.35rem;
+  }
 
-    .lane-org img {
-      float: right;
-      margin: 0 0 0.1rem 0.35rem;
+  .lane-name-full,
+  .lane-role-full,
+  .lane-details,
+  .lane-card .tag-wrapper {
+    display: none;
+  }
+
+  .lane-name-short,
+  .lane-role-short {
+    display: inline;
+  }
+
+  .lane-date {
+    display: block;
+    font-size: 0.74rem;
+    margin-top: 0.3rem;
+    white-space: normal;
+  }
+
+  .lane-role {
+    color: rgba($text-color, 0.85);
+    font-size: 0.82rem;
+    hyphens: auto;
+    line-height: 1.35;
+    margin-top: 0.3rem;
+    overflow-wrap: break-word;
+  }
+
+  // Awards become plain gold lines
+  .lane-card .award-badges {
+    display: block;
+    margin: 0;
+  }
+
+  .lane-card .award-badge {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    display: block;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    margin-top: 0.2rem;
+    padding: 0;
+  }
+
+  .lane-card a.award-badge {
+    text-decoration-color: rgba($award-color, 0.5);
+    text-decoration-line: underline;
+    text-underline-offset: 0.15em;
+
+    &::after {
+      content: none;
+    }
+
+    &:hover {
+      background: none;
     }
   }
 
@@ -1839,41 +1832,6 @@ a.award-badge {
     .lane-org img {
       display: none;
     }
-  }
-
-  .lane-role {
-    color: rgba($text-color, 0.85);
-    display: block;
-    font-size: 0.82rem;
-    line-height: 1.35;
-    margin-top: 0.3rem;
-  }
-
-  .lane-award {
-    color: $award-color;
-    display: block;
-    font-size: 0.74rem;
-    font-weight: $font-weight-strong;
-    line-height: 1.35;
-    margin-top: 0.2rem;
-  }
-
-  a.lane-award {
-    text-decoration-color: rgba($award-color, 0.5);
-    text-decoration-line: underline;
-    text-underline-offset: 0.15em;
-
-    &:hover {
-      color: $award-color;
-    }
-  }
-
-  .lane-date {
-    color: rgba($text-color, 0.6);
-    display: block;
-    font-family: $font-family-numbers;
-    font-size: 0.74rem;
-    margin-top: 0.3rem;
   }
 }
 
@@ -1910,18 +1868,51 @@ a.award-badge {
   }
 }
 
-/* Projects Section */
+/* Card grids: Research, Projects and Blogs */
 
+// Cards fill each row exactly and an incomplete last row is centred, so the
+// left and right margins always match. The number of columns follows the
+// width of the section (a container query): cards are at least about
+// 16.5rem wide, so one column on phones, two from 34rem, three from 52rem and
+// four from 70rem.
 .projects-wrapper {
+  container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  
+  gap: 1.25rem;
+  justify-content: center;
+
   > * {
-    width: calc(50% - 0.5rem);
-    max-width: 450px;
+    box-sizing: border-box;
+    width: 100%;
   }
+
+  > .project {
+    margin: 0;
+  }
+}
+
+@container (min-width: 34rem) {
+  .projects-wrapper > * {
+    width: calc((100% - 1.25rem) / 2);
+  }
+}
+
+@container (min-width: 52rem) {
+  .projects-wrapper > * {
+    width: calc((100% - 2.5rem) / 3);
+  }
+}
+
+@container (min-width: 70rem) {
+  .projects-wrapper > * {
+    width: calc((100% - 3.75rem) / 4);
+  }
+}
+
+// The "coming soon" note always takes the whole row
+.projects-wrapper > .coming-soon-text {
+  width: 100%;
 }
 
 /* Projects Card */
@@ -2509,16 +2500,6 @@ a.award-badge {
     }
   }
 
-  .projects-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    > * {
-      width: calc(50% - 0.5rem);
-    }
-  }
-
   .contact-icons .social-link {
     width: 4rem;
     height: 4rem;
@@ -2576,11 +2557,6 @@ a.award-badge {
     }
   }
 
-  .projects-wrapper {
-    > * {
-      width: calc(50% - 0.5rem);
-    }
-  }
 }
 
 @media only screen and (min-width: $large-screen) {
@@ -2616,11 +2592,6 @@ a.award-badge {
     width: 30%;
   }
 
-  .projects-wrapper {
-    > * {
-      width: calc(50% - 0.5rem);
-    }
-  }
 }
 
 /* Reusable Animations */
