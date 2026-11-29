@@ -4,6 +4,21 @@ let isStuckLoading = false;
 let stuckAnimationInterval = null;
 let preloaderFading = false;
 
+// Strings in the page's language, set by the layout from _data/i18n.yml
+function i18n(key, fallback) {
+  return (window.SITE_I18N && window.SITE_I18N[key]) || fallback;
+}
+
+// After the preloader, open at the section named in the address (#research...),
+// e.g. when arriving from the language switcher
+function scrollToHashSection() {
+  const id = window.location.hash.substring(1);
+  const section = id ? document.getElementById(id) : null;
+  if (section && section.tagName === 'SECTION') {
+    window.scrollTo({ top: section.offsetTop - 100, behavior: 'instant' });
+  }
+}
+
 // Wait for DOM to be ready before starting animation
 function initializePreloader() {
   startGraphAnimation();
@@ -51,7 +66,7 @@ $(document).ready(function() {
   });
 
   /* particlesJS.load(@dom-id, @path-json, @callback (optional)); */
-  particlesJS.load('landing', 'assets/particles.json', function() {});
+  particlesJS.load('landing', (window.SITE_BASEURL || '') + '/assets/particles.json', function() {});
 
   // Typing Text
   var element = document.getElementById('txt-rotate');
@@ -94,6 +109,9 @@ $(document).ready(function() {
   
   // Initialize Bug Report Modal
   initBugReportModal();
+
+  // Initialize Language Switcher
+  initLanguageSwitch();
 });
 
 /* FUNCTIONS */
@@ -217,6 +235,8 @@ function fadeOutPreloader(element, duration) {
 
       // Remove preloader div
       element.remove();
+
+      scrollToHashSection();
     } else {
       opacity -= 0.1;
       element.style.opacity = opacity;
@@ -434,6 +454,34 @@ function updateActiveNavLink() {
   setActiveNavLink(currentSection);
 }
 
+/* Language Switcher */
+
+function initLanguageSwitch() {
+  const switcher = document.querySelector('.lang-switch details');
+  if (!switcher) return;
+
+  // Close the menu on a click anywhere else, or with Escape
+  document.addEventListener('click', function(e) {
+    if (switcher.open && !switcher.contains(e.target)) {
+      switcher.open = false;
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && switcher.open) {
+      switcher.open = false;
+    }
+  });
+
+  // Keep the visitor's place: open the other language at the current section
+  switcher.querySelectorAll('.lang-menu a').forEach(link => {
+    link.addEventListener('click', function() {
+      const active = document.querySelector('.nav-link.active');
+      const hash = active ? active.getAttribute('href') : '';
+      this.href = this.href.split('#')[0] + hash;
+    });
+  });
+}
+
 /* Research Year Filtering */
 
 function initResearchFiltering() {
@@ -568,6 +616,10 @@ function initBugReportModal() {
   let originalBodyOverflow = '';
   let formSubmissionInProgress = false;
 
+  // The form as served, in the page's language; used to reset the modal
+  const servedFormContainer = document.querySelector('.bug-form-container');
+  const originalFormHTML = servedFormContainer ? servedFormContainer.innerHTML : '';
+
   // Open modal
   bugReportBtn.addEventListener('click', function() {
     // Store the original overflow value
@@ -654,8 +706,8 @@ function initBugReportModal() {
       `;
       loadingOverlay.innerHTML = `
         <div style="font-size: 48px; margin-bottom: 20px;">🫡</div>
-        <h3 style="margin-bottom: 16px; color: #333;">Submitting Bug Report...</h3>
-        <p style="color: #666;">Please wait while I try to make google form works...</p>
+        <h3 style="margin-bottom: 16px; color: #333;">${i18n('bug_submitting_title', 'Submitting Bug Report...')}</h3>
+        <p style="color: #666;">${i18n('bug_submitting_text', 'Please wait while I try to make google form works...')}</p>
       `;
       
       // Make sure the form container has relative positioning
@@ -692,43 +744,7 @@ function initBugReportModal() {
   function resetModalContent() {
     const formContainer = document.querySelector('.bug-form-container');
     if (formContainer) {
-      formContainer.innerHTML = `
-        <form id="bug-report-form" 
-              action="https://docs.google.com/forms/d/e/1FAIpQLSfJ4cnpqkvAz24haw1alxDpPjuRSV-lHZz8BEMdh4HZ8e-y6A/formResponse" 
-              method="POST" 
-              target="hidden_iframe">
-          
-          <div class="form-group">
-            <label for="bug-title">Bug Title *</label>
-            <input type="text" 
-                   id="bug-title" 
-                   name="entry.1026331850" 
-                   placeholder="Brief description of the bug" 
-                   required>
-          </div>
-          
-          <div class="form-group">
-            <label for="bug-description">Bug Description *</label>
-            <textarea id="bug-description" 
-                      name="entry.318105923" 
-                      placeholder="Detailed description of what happened, what you expected, and steps to reproduce" 
-                      rows="4" 
-                      required></textarea>
-          </div>
-          
-          <div class="form-group">
-            <label for="bug-details">Other Details</label>
-            <textarea id="bug-details" 
-                      name="entry.1650897734" 
-                      placeholder="Browser, device, or any other relevant information (optional)" 
-                      rows="3"></textarea>
-          </div>
-          
-          <div class="form-actions">
-            <button type="submit" class="submit-btn">Submit Bug Report</button>
-          </div>
-        </form>
-      `;
+      formContainer.innerHTML = originalFormHTML;
       
       // Re-attach form event listener
       const newForm = document.getElementById('bug-report-form');
@@ -787,9 +803,9 @@ function handleFormSubmit() {
     formContainer.innerHTML = `
       <div style="text-align: center; padding: 40px;">
         <div style="font-size: 48px; margin-bottom: 20px;">👀</div>
-        <h3 style="margin-bottom: 16px; color: #333;">Bug Report Submitted!</h3>
-        <p style="margin-bottom: 20px; color: #666;">Thank you for your feedback! I promise to make an effort to fix it 🙂‍↕️.</p>
-        <p style="color: #888; font-size: 14px;">This modal will close automatically in 3 seconds.</p>
+        <h3 style="margin-bottom: 16px; color: #333;">${i18n('bug_submitted_title', 'Bug Report Submitted!')}</h3>
+        <p style="margin-bottom: 20px; color: #666;">${i18n('bug_submitted_text', 'Thank you for your feedback! I promise to make an effort to fix it 🙂‍↕️.')}</p>
+        <p style="color: #888; font-size: 14px;">${i18n('bug_closing_text', 'This modal will close automatically in 3 seconds.')}</p>
       </div>
     `;
     
@@ -825,16 +841,14 @@ function initProjectFilters() {
     });
   });
   
-  // Collect all unique categories from projects and add them to filters
-  const categories = new Set();
+  // Collect each category once, with its label in the page's language
+  const categories = new Map();
   projects.forEach(project => {
     const category = project.getAttribute('data-category');
-    if (category && category !== 'others') {
-      // Convert from slug back to display format
-      const displayCategory = category.split('-').map(word => 
-        word.charAt(0).toUpperCase() + word.slice(1)
-      ).join(' ');
-      categories.add(displayCategory);
+    if (category && category !== 'others' && !categories.has(category)) {
+      const label = project.getAttribute('data-category-label') ||
+        category.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+      categories.set(category, label);
     }
   });
   
@@ -842,16 +856,15 @@ function initProjectFilters() {
   const filtersContainer = document.querySelector('.project-filters');
   const othersButton = document.querySelector('.project-filters .project-filter-btn[data-category="others"]');
   
-  categories.forEach(category => {
-    if (category.toLowerCase() !== 'others') {
-      const categorySlug = category.toLowerCase().replace(/\s+/g, '-');
+  categories.forEach((label, categorySlug) => {
+    if (categorySlug !== 'others') {
       
       // Check if button already exists
       if (!document.querySelector(`.project-filters [data-category="${categorySlug}"]`)) {
         const button = document.createElement('button');
         button.className = 'project-filter-btn';
         button.setAttribute('data-category', categorySlug);
-        button.textContent = category;
+        button.textContent = label;
         
         // Add click listener
         button.addEventListener('click', function() {

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Writes one month of the timeline in the page's language (see _data/i18n.yml).
+  include.ym: "YYYY-MM", or "present" (or nothing) for an ongoing role.
+  include.precision: "year" to write only the year.
+{%- endcomment -%}
+{%- if include.ym == nil or include.ym == 'present' -%}
+  {{- t.timeline.present -}}
+{%- else -%}
+  {%- assign ym_parts = include.ym | split: '-' -%}
+  {%- assign ym_year = ym_parts[0] -%}
+  {%- if include.precision == 'year' -%}
+    {{- ym_year -}}
+  {%- else -%}
+    {%- assign ym_mm = ym_parts[1] | default: '01' -%}
+    {%- assign ym_m = ym_mm | plus: 0 -%}
+    {%- assign ym_index = ym_m | minus: 1 -%}
+    {{- t.timeline.month_format | replace: '%year%', ym_year | replace: '%month%', t.timeline.months[ym_index] | replace: '%mm%', ym_mm | replace: '%m%', ym_m -}}
+  {%- endif -%}
+{%- endif -%}

@@ -1,22 +1,8 @@
+{%- capture longdo %}<a class="highlight-link" href="https://longpdo.github.io/" target="_blank" rel="noreferrer">Long Do</a>{% endcapture -%}
+{%- capture copilot %}<a class="highlight-link" href="https://github.com/features/copilot" target="_blank" rel="noreferrer">Copilot</a>{% endcapture -%}
+{%- capture jekyll %}<a class="highlight-link" href="https://jekyllrb.com/" target="_blank" rel="noreferrer">Jekyll</a>{% endcapture -%}
+{%- capture pages %}<a class="highlight-link" href="https://pages.github.com/" target="_blank" rel="noreferrer">GitHub Pages</a>{% endcapture -%}
 <footer class="footer">
-  <p>
-    &copy; 2020 Designed & Developed by
-    <a class="highlight-link" href="https://longpdo.github.io/" target="_blank" rel="noreferrer">
-      Long Do
-    </a>
-    | Vibe-customized with 
-    <a class="highlight-link" href="https://github.com/features/copilot" target="_blank" rel="noreferrer">
-      Copilot
-    </a>
-  </p>
-  <p>
-    Built with
-    <a class="highlight-link" href="https://jekyllrb.com/"target="_blank" rel="noreferrer">
-      Jekyll
-    </a>
-    and powered by
-    <a class="highlight-link" href="https://pages.github.com/" target="_blank" rel="noreferrer">
-      Github Pages
-    </a>
-  </p>
+  <p>{{ t.footer.designed | replace: '%longdo%', longdo | replace: '%copilot%', copilot }}</p>
+  <p>{{ t.footer.built | replace: '%jekyll%', jekyll | replace: '%pages%', pages }}</p>
 </footer>

@@ -1,10 +1,10 @@
 {% if site.show_research_projects %}
-  <h1 class="title"><span>{{site.research_title}}</span></h1>
+  <h1 class="title"><span>{{ t.titles.research | default: site.research_title }}</span></h1>
   
   {% if site.research_view_mode == "by_year" %}
     <!-- Year Filter Buttons -->
     <div class="research-filters" data-aos="fade-down"{% if site.research_default_year %} data-default-year="{{ site.research_default_year }}"{% endif %}>
-      <button class="filter-btn neumorphism-button active" data-year="all">All Years</button>
+      <button class="filter-btn neumorphism-button active" data-year="all">{{ t.research.all_years }}</button>
       {% if site.data.projects and site.data.projects.size > 0 %}
         {% assign research_years = site.data.projects | map: 'year' | uniq | sort | reverse %}
         {% for year in research_years %}
@@ -26,26 +26,36 @@
     
     {% if sorted_projects and sorted_projects.size > 0 %}
       {% for project in sorted_projects %}
+      {%- comment %} Fields in this page's language, falling back to English {% endcomment -%}
+      {%- assign tr = project.i18n[lang] -%}
+      {%- assign project_name = tr.name | default: project.name -%}
+      {%- assign project_descr = tr.descr | default: project.descr -%}
+      {%- comment %} Chinese has no spaces between words, so it is cut by characters {% endcomment -%}
+      {%- if lang == 'zh' -%}
+        {%- assign desc_preview = project_descr | truncate: 90, '…' -%}
+        {%- if project_descr.size > 90 %}{% assign desc_long = true %}{% else %}{% assign desc_long = false %}{% endif -%}
+      {%- else -%}
+        {%- assign desc_preview = project_descr | truncatewords: 25 -%}
+        {%- assign word_count = project_descr | number_of_words -%}
+        {%- if word_count > 25 %}{% assign desc_long = true %}{% else %}{% assign desc_long = false %}{% endif -%}
+      {%- endif %}
       <div class="project neumorphism-card research-item" data-year="{{ project.year | default: 'unknown' }}" data-aos="zoom-in-down">
         <!-- Top left: Icon, Type, Venue -->
         <div class="research-header">
           <div class="publication-info">
             {% if project.type == 'preprint' %}
-              <span class="type-icon preprint" title="Preprint">📄</span>
+              <span class="type-icon preprint" title="{{ t.research.preprint }}">📄</span>
             {% elsif project.type == 'conference' %}
-              <span class="type-icon conference" title="Conference">🎪</span>
+              <span class="type-icon conference" title="{{ t.research.conference }}">🎪</span>
             {% elsif project.type == 'journal' %}
-              <span class="type-icon journal" title="Journal">📖</span>
+              <span class="type-icon journal" title="{{ t.research.journal }}">📖</span>
             {% elsif project.type == 'under_review' %}
-              <span class="type-icon under-review" title="Under review">⏳</span>
+              <span class="type-icon under-review" title="{{ t.research.under_review }}">⏳</span>
             {% else %}
-              <span class="type-icon research" title="Research">🔬</span>
+              <span class="type-icon research" title="{{ t.research.research }}">🔬</span>
             {% endif %}
-            {% if project.type == 'under_review' %}
-              <span class="type-label">Under review</span>
-            {% else %}
-              <span class="type-label">{{ project.type | default: 'Research' | capitalize }}</span>
-            {% endif %}
+            {% assign type_key = project.type | default: 'research' %}
+            <span class="type-label">{{ t.research[type_key] | default: type_key | capitalize }}</span>
             {% if project.venue %}
               <span class="research-venue">{{ project.venue }}</span>
             {% endif %}
@@ -56,7 +66,7 @@
         <div class="research-content">
           <!-- Title -->
           <div class="name-link-wrapper">
-            <h3>{{ project.name }}</h3>
+            <h3>{{ project_name }}</h3>
           </div>
           
           <!-- Authors -->
@@ -69,8 +79,8 @@
           <!-- Description with expand/collapse -->
           <div class="project-desc-wrapper">
             <p class="project-desc">
-              <span class="desc-preview">{{ project.descr | truncatewords: 25 }}{% assign word_count = project.descr | number_of_words %}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">See more</button>{% endif %}</span>
-              <span class="desc-full" style="display: none;">{{ project.descr }}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">See less</button>{% endif %}</span>
+              <span class="desc-preview">{{ desc_preview }}{% if desc_long %}<button class="see-more-btn" onclick="toggleDescription(this)">{{ t.research.see_more }}</button>{% endif %}</span>
+              <span class="desc-full" style="display: none;">{{ project_descr }}{% if desc_long %}<button class="see-more-btn" onclick="toggleDescription(this)">{{ t.research.see_less }}</button>{% endif %}</span>
             </p>
           </div>
           
@@ -78,7 +88,7 @@
           {% if project.tags %}
             <div class="tag-wrapper">
               {% for tag in project.tags %}
-                <span class="tag neumorphism-card">{{ tag.tag }}</span>
+                <span class="tag neumorphism-card">{{ t.tags[tag.tag] | default: tag.tag }}</span>
               {% endfor %}
             </div>
           {% endif %}
@@ -88,13 +98,13 @@
         {% if project.demo or project.doi or project.appendix %}
           <div class="research-link-bottom">
             {% if project.demo %}
-              <a class="highlight-link paper-link" href="{{ project.demo }}" target="_blank" rel="noreferrer">Paper</a>
+              <a class="highlight-link paper-link" href="{{ project.demo }}" target="_blank" rel="noreferrer">{{ t.research.paper }}</a>
             {% endif %}
             {% if project.doi %}
-              <a class="highlight-link paper-link" href="https://doi.org/{{ project.doi }}" target="_blank" rel="noreferrer">DOI</a>
+              <a class="highlight-link paper-link" href="https://doi.org/{{ project.doi }}" target="_blank" rel="noreferrer">{{ t.research.doi }}</a>
             {% endif %}
             {% if project.appendix %}
-              <a class="highlight-link paper-link" href="{{ project.appendix }}" target="_blank" rel="noreferrer">Appendix</a>
+              <a class="highlight-link paper-link" href="{{ project.appendix }}" target="_blank" rel="noreferrer">{{ t.research.appendix }}</a>
             {% endif %}
           </div>
         {% endif %}
@@ -103,7 +113,7 @@
     {% else %}
       <!-- No research projects available -->
       <div class="coming-soon-text">
-        <p>Research projects coming soon.</p>
+        <p>{{ t.research.coming_soon }}</p>
       </div>
     {% endif %}
   </div>

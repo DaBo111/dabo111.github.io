@@ -504,6 +504,103 @@ $primary-color: #2563eb;
   }
 }
 
+/* Language Switcher */
+
+// A pill at the bottom left (the bug report button sits at the bottom right).
+// It is a <details> element, so it works without JavaScript; its menu opens upwards.
+.lang-switch {
+  bottom: 2rem;
+  left: 2rem;
+  position: fixed;
+  z-index: 1000;
+
+  details {
+    position: relative;
+  }
+
+  summary {
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    color: $text-color;
+    cursor: pointer;
+    display: flex;
+    font-size: 0.85rem;
+    font-weight: $font-weight-strong;
+    gap: 0.4rem;
+    height: 50px;
+    list-style: none;
+    padding: 0 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05);
+    }
+  }
+
+  .lang-globe {
+    fill: none;
+    height: 1.15rem;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    width: 1.15rem;
+  }
+
+  .lang-menu {
+    backdrop-filter: blur(12px);
+    background: rgba(30, 30, 30, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    bottom: calc(100% + 0.5rem);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    left: 0;
+    list-style: none;
+    margin: 0;
+    min-width: 9.5rem;
+    padding: 0.35rem;
+    position: absolute;
+
+    a {
+      border-radius: 10px;
+      color: $text-color;
+      display: block;
+      font-size: 0.9rem;
+      padding: 0.5rem 0.8rem;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      &.active {
+        background: rgba($primary-color, 0.2);
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: $small-screen) {
+  .lang-switch {
+    bottom: 1rem;
+    left: 1rem;
+
+    summary {
+      height: 45px;
+      padding: 0 0.85rem;
+    }
+  }
+}
+
 /* Bug Report Modal */
 .bug-modal {
   display: none;
@@ -693,6 +790,11 @@ html {
 
 body {
   height: 100%;
+}
+
+// Chinese pages: CJK fonts after Raleway, which has no Chinese characters
+html:lang(zh-Hans) {
+  font-family: "Raleway", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 }
 
 /* Typography */
@@ -1680,6 +1782,11 @@ a.award-badge {
   color: rgba($text-color, 0.65);
   font-family: $font-family-numbers;
   font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+// Each end of a date span stays on one line (Chinese could otherwise break inside "2026年4月")
+.date-part {
   white-space: nowrap;
 }
 

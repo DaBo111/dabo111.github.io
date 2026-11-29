@@ -1,10 +1,6 @@
-<h1 class="title">{{site.timeline_title}}</h1>
-<p class="subtitle">
-  For more information, have a look at my
-  <a class="highlight-link" href="{{site.cv_download_link}}" target="_blank" rel="noreferrer">
-    curriculum vitae
-  </a>.
-</p>
+<h1 class="title">{{ t.titles.timeline | default: site.timeline_title }}</h1>
+{%- capture cv_link %}<a class="highlight-link" href="{{ site.cv_download_link }}" target="_blank" rel="noreferrer">{{ t.timeline.cv_link }}</a>{% endcapture %}
+<p class="subtitle">{{ t.timeline.cv_sentence | replace: '%cv%', cv_link }}</p>
 
 {% comment %}
   Education on the left, experience on the right, along a shared time axis with the
@@ -44,9 +40,9 @@
 
 <div class="timeline-lanes">
   <div class="lanes-head">
-    <span class="lanes-label lanes-label-education">Education</span>
+    <span class="lanes-label lanes-label-education">{{ t.timeline.education }}</span>
     <span></span>
-    <span class="lanes-label lanes-label-experience">Experience</span>
+    <span class="lanes-label lanes-label-experience">{{ t.timeline.experience }}</span>
   </div>
   <div class="lanes-grid">
     {%- comment %} One label per year, centred in that year's band of month rows {% endcomment %}
@@ -82,7 +78,8 @@
             {%- if role.tags -%}{%- assign card_tags = card_tags | concat: role.tags -%}{%- endif -%}
           {%- endfor -%}
           {%- assign card_tags = card_tags | uniq -%}
-          {%- assign lane_date = first_role.date | default: entry.date %}
+          {%- capture date_from %}{% include i18n-month.html ym=first_role.from precision=first_role.precision %}{% endcapture -%}
+          {%- capture date_to %}{% include i18n-month.html ym=first_role.to precision=first_role.precision %}{% endcapture %}
           <div class="lane-card lane-{{ lane_type }}" style="grid-row: {{ tl_top | minus: tl_to | plus: 1 }} / {{ tl_top | minus: tl_from | plus: 2 }}" data-aos="fade-up">
             <div class="lane-head">
               <div class="lane-org">
@@ -96,18 +93,24 @@
                   <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
                 {%- endfor %}
               </div>
-              {% comment %} Keep "Apr 2026" together so a narrow card wraps after the dash {% endcomment %}
-              <span class="lane-date">{{ lane_date | replace: ' - ', '|' | replace: ' ', '&nbsp;' | replace: '|', ' – ' }}</span>
+              {% comment %} Each end of the span stays on one line, so a narrow card wraps after the dash {% endcomment %}
+              <span class="lane-date"><span class="date-part">{{ date_from }}</span> – <span class="date-part">{{ date_to }}</span></span>
             </div>
             {% for role in group.items %}
+              {%- comment %} Fields in this page's language, falling back to English {% endcomment -%}
+              {%- assign tr = role.i18n[lang] -%}
+              {%- assign role_title = tr.title | default: role.title -%}
+              {%- assign role_topic = tr.topic | default: role.topic -%}
+              {%- assign role_details = tr.details | default: role.details %}
               <div class="lane-role">
-                <span class="lane-role-full"><strong>{{ role.title }}</strong>{% if role.topic %} <span class="lane-sep">·</span> {{ role.topic }}{% endif %}</span>
-                <span class="lane-role-short">{{ role.short | default: role.title }}</span>
+                <span class="lane-role-full"><strong>{{ role_title }}</strong>{% if role_topic %} <span class="lane-sep">·</span> {{ role_topic }}{% endif %}</span>
+                <span class="lane-role-short">{{ tr.short | default: tr.title | default: role.short | default: role.title }}</span>
               </div>
               {% if role.awards %}
                 <div class="award-badges">
                   {% for award in role.awards %}
-                    {% assign award_name = award.name | default: award %}
+                    {% assign award_tr = award.i18n[lang] %}
+                    {% assign award_name = award_tr.name | default: award.name | default: award %}
                     {% if award.url %}
                       <a class="award-badge" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
                     {% else %}
@@ -116,14 +119,14 @@
                   {% endfor %}
                 </div>
               {% endif %}
-              {% if role.details %}
-                <p class="lane-details">{{ role.details }}</p>
+              {% if role_details %}
+                <p class="lane-details">{{ role_details }}</p>
               {% endif %}
             {% endfor %}
             {% if card_tags.size > 0 %}
               <div class="tag-wrapper">
                 {% for tag in card_tags %}
-                  <span class="tag neumorphism-card">{{ tag }}</span>
+                  <span class="tag neumorphism-card">{{ t.tags[tag] | default: tag }}</span>
                 {% endfor %}
               </div>
             {% endif %}

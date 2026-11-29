@@ -3,13 +3,13 @@
 # at the top, where each card stretches over the months from its role's from to its to.
 # From 600px wide, cards show everything; narrower phones get compact cards with the
 # organisation, short role title, awards and dates only.
+# Dates are written out in each language from `from`, `to` and `precision`.
 #
 # > name: Name of the organisation
 # > short: Shorter name for the compact phone cards (optional, defaults to name)
 # > url: Link for the name
 # > also: Other organisations shown next to the name, each with a name and url (optional)
 # > logo: Path to logo image (relative to assets/img/) - optional
-# > date: Overall time span as text, shown when a role has no date of its own
 # > roles: What you did there, in the order you want them listed
 #   > title: Role or degree
 #   > topic: What it was about, shown after the title (optional)
@@ -17,11 +17,13 @@
 #   > type: education or experience (picks the lane)
 #   > from: First month, as "YYYY-MM" (where the card starts on the time axis)
 #   > to: Last month as "YYYY-MM", or present (optional, defaults to present)
-#   > date: Time span of this role as text (optional, defaults to the entry's date)
+#   > precision: year, to show only the years of from and to (optional)
 #   > awards: Awards for this role, shown as gold badges (optional). Each is a short name,
 #     or a name with a url to make the badge a link
 #   > details: An extra line, hidden on compact phone cards (optional)
-#   > tags: Keywords shown at the bottom of the card, hidden on compact phone cards (optional)
+#   > tags: Keywords shown at the bottom of the card, hidden on compact phone cards (optional).
+#     Translations of tags live in _data/i18n.yml
+#   > i18n: Translations of title, topic, short and details, per language (fr, zh, vi)
 #
 # Roles of one organisation with the same lane, from and to share a card.
 # Roles in the same lane should not overlap in time, or their cards would overlap.
@@ -30,7 +32,6 @@
 # - name: airbnb
 #   url: https://example.com/
 #   logo: "airbnb-logo.svg"
-#   date: Sep 2019 - Present
 #   roles:
 #     - title: Fullstack Developer
 #       topic: Payments team
@@ -40,11 +41,14 @@
 #       tags:
 #         - React
 #         - Ruby
+#       i18n:
+#         fr:
+#           title: Développement full-stack
+#           topic: Équipe paiements
 
 - name: Télécom Paris
   url: https://www.telecom-paris.fr/en/home
   logo: "telecom-paris-logo.svg"
-  date: Apr 2026 - Aug 2026
   roles:
     - title: Research Intern
       topic: Formal Verification of Multi-Agent Systems
@@ -59,6 +63,21 @@
         - Model Checking
         - Stochastic Logics
         - Multi-Agent Systems
+      i18n:
+        fr:
+          title: Stage de recherche
+          topic: Vérification formelle des systèmes multi-agents
+          details: Séjour de recherche à l'Université d'Aberdeen (juil. 2026). Noté 20/20.
+        zh:
+          title: 研究实习生
+          short: 研究实习
+          topic: 多智能体系统的形式化验证
+          details: 赴阿伯丁大学进行研究访问（2026 年 7 月）。成绩 20/20。
+        vi:
+          title: Thực tập sinh nghiên cứu
+          short: Thực tập nghiên cứu
+          topic: Kiểm chứng hình thức các hệ đa tác tử
+          details: Chuyến thăm nghiên cứu tại Đại học Aberdeen (07/2026). Đạt điểm 20/20.
 
 - name: École Polytechnique
   # &shy; is a soft hyphen: narrow phone cards may break the long word there
@@ -68,7 +87,6 @@
     - name: IP Paris
       url: https://www.ip-paris.fr/en
   logo: "polytechnique-logo.svg"
-  date: 2025 - Present
   roles:
     # September is assumed for the start of the academic year
     - title: MPRI
@@ -76,48 +94,85 @@
       type: education
       from: "2025-09"
       to: present
+      precision: year
       tags:
         - Theoretical Computer Science
         - Applied Mathematics
+      i18n:
+        fr:
+          topic: Informatique théorique
+        zh:
+          topic: 理论计算机科学
+        vi:
+          topic: Khoa học máy tính lý thuyết
     - title: PhD Track in Data & AI
       type: education
       from: "2025-09"
       to: present
+      precision: year
       tags:
         - Formal Methods
         - Multi-Agent Systems
+      i18n:
+        fr:
+          title: PhD Track en Data & IA
+          short: PhD Track Data & IA
+        zh:
+          title: 数据与人工智能 PhD Track
+        vi:
+          title: PhD Track ngành Dữ liệu & AI
+          short: PhD Track Dữ liệu & AI
 
 - name: Samotics
   url: https://samotics.com/about
   logo: "samotics-logo.jpeg"
-  date: Nov 2024 - Aug 2025
   roles:
     - title: Data Scientist
       topic: ML Anomaly Detection on Motor Electrical Time Series
       type: experience
       from: "2025-02"
       to: "2025-08"
-      date: Feb 2025 - Aug 2025
       tags:
         - Machine Learning
         - Anomaly Detection
         - MLflow
+      i18n:
+        fr:
+          title: Data scientist
+          topic: Détection d'anomalies par ML sur des séries temporelles électriques de moteurs
+        zh:
+          title: 数据科学家
+          topic: 基于机器学习的电机电气时间序列异常检测
+        vi:
+          title: Nhà khoa học dữ liệu
+          topic: Phát hiện bất thường bằng ML trên chuỗi thời gian điện của động cơ
     - title: Data Analyst Intern
       topic: Electrical Signature Analysis
       type: experience
       from: "2024-11"
       to: "2025-01"
-      date: Nov 2024 - Jan 2025
       tags:
         - Data Analysis
         - Data Visualization
         - Signal Processing
+      i18n:
+        fr:
+          title: Stage de data analyst
+          short: Stage data analyst
+          topic: Analyse de signature électrique
+        zh:
+          title: 数据分析实习生
+          short: 数据分析实习
+          topic: 电气特征分析
+        vi:
+          title: Thực tập sinh phân tích dữ liệu
+          short: Thực tập phân tích dữ liệu
+          topic: Phân tích đặc trưng tín hiệu điện (ESA)
 
 - name: Vrije Universiteit Amsterdam
   short: VU Amsterdam
   url: https://vu.nl/
   logo: "vu-amsterdam-logo.svg"
-  date: 2021 - 2024
   roles:
     # September to July is assumed for the academic years
     - title: B.Sc. Artificial Intelligence
@@ -125,24 +180,61 @@
       type: education
       from: "2021-09"
       to: "2024-07"
-      date: 2021 - 2024
+      precision: year
       awards:
-        - Cum Laude
+        - name: Cum Laude
+          i18n:
+            fr:
+              name: Mention Cum Laude
+            zh:
+              name: Cum Laude 荣誉毕业
+            vi:
+              name: Tốt nghiệp Cum Laude
         - name: Honours Programme
           url: https://vu.nl/en/education/more-about/honours-programme-faculty-of-science
+          i18n:
+            fr:
+              name: Programme Honours
+            zh:
+              name: 荣誉课程
+            vi:
+              name: Chương trình Honours
       details: Thesis (9.5/10) on collective perception in robot swarms, published at WIVACE 2024.
       tags:
         - Swarm Intelligence
         - Collective Perception
+      i18n:
+        fr:
+          title: Licence (B.Sc.) en intelligence artificielle
+          short: Licence IA
+          details: Mémoire (9,5/10) sur la perception collective dans les essaims de robots, publié à WIVACE 2024.
+        zh:
+          title: 人工智能理学学士（B.Sc.）
+          short: 人工智能学士
+          details: 毕业论文（9.5/10）研究机器人群体的集体感知，发表于 WIVACE 2024。
+        vi:
+          title: Cử nhân (B.Sc.) Trí tuệ nhân tạo
+          short: Cử nhân AI
+          details: Khoá luận (9.5/10) về nhận thức tập thể trong bầy robot, đã công bố tại WIVACE 2024.
     - title: Teaching Assistant
       topic: Mini-lectures, workgroups and grading in 7 BSc AI courses (part-time)
       type: experience
       from: "2022-09"
       to: "2024-07"
-      date: Sep 2022 - Jul 2024
       tags:
         - Machine Learning
         - Multi-Agent Systems
         - Computational Intelligence
         - Automata & Complexity
         - Python
+      i18n:
+        fr:
+          title: Assistanat d'enseignement (TA)
+          short: Assistanat d'enseignement
+          topic: Mini-cours, travaux dirigés et correction dans 7 cours de licence en IA (temps partiel)
+        zh:
+          title: 助教
+          topic: 在 7 门人工智能本科课程中讲授小型讲座、带领讨论课并批改作业（兼职）
+        vi:
+          title: Trợ giảng
+          topic: Giảng bài ngắn, hướng dẫn nhóm và chấm bài cho 7 môn cử nhân AI (bán thời gian)

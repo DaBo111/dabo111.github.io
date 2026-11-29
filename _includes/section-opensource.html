@@ -1,10 +1,10 @@
 {% if site.show_os_projects %}
-  <h1 class="title">{{site.os_projects_title}}</h1>
+  <h1 class="title">{{ t.titles.projects | default: site.os_projects_title }}</h1>
   
   <!-- Project Category Filters -->
   <div class="project-filters">
-    <button class="project-filter-btn active" data-category="all">All</button>
-    <button class="project-filter-btn" data-category="others">Others</button>
+    <button class="project-filter-btn active" data-category="all">{{ t.projects.all }}</button>
+    <button class="project-filter-btn" data-category="others">{{ t.projects.others }}</button>
     <!-- Additional categories will be added dynamically -->
   </div>
   
@@ -59,23 +59,28 @@
         {% endif %}
         
         {% assign display_category = custom_category %}
+        {%- comment %} Title, description and category in this page's language {% endcomment -%}
+        {%- assign tr = project_data.i18n[lang] -%}
+        {%- assign custom_title = tr.title | default: custom_title -%}
+        {%- assign custom_description = tr.description | default: custom_description -%}
+        {%- assign category_label = t.categories[display_category] | default: display_category %}
         
-        <div class="project neumorphism-card{% if custom_image %} project-with-image{% endif %}" data-aos="zoom-in-down" data-category="{{ display_category | downcase | replace: ' ', '-' }}">
+        <div class="project neumorphism-card{% if custom_image %} project-with-image{% endif %}" data-aos="zoom-in-down" data-category="{{ display_category | downcase | replace: ' ', '-' }}" data-category-label="{{ category_label }}">
           
           <!-- Top left: Category info (like research publication-info) -->
           <div class="project-header">
             <div class="category-info">
-              <span class="category-icon" title="{{ display_category }}">📁</span>
-              <span class="category-label">{{ display_category }}</span>
+              <span class="category-icon" title="{{ category_label }}">📁</span>
+              <span class="category-label">{{ category_label }}</span>
               <!-- GitHub stars and forks, as small badges next to the category -->
               {% if repository.stargazers_count != 0 %}
-                <a href="{{ repository.html_url }}" class="project-stars-forks" target="_blank" rel="noreferrer" title="{{ repository.stargazers_count }} {% if repository.stargazers_count == 1 %}star{% else %}stars{% endif %} on GitHub">
+                <a href="{{ repository.html_url }}" class="project-stars-forks" target="_blank" rel="noreferrer" title="{% if repository.stargazers_count == 1 %}{{ t.projects.star_one | replace: '%n%', repository.stargazers_count }}{% else %}{{ t.projects.star_many | replace: '%n%', repository.stargazers_count }}{% endif %}">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
                   {{ repository.stargazers_count }}
                 </a>
               {% endif %}
               {% if repository.forks_count != 0 %}
-                <a href="{{ repository.html_url }}/network/members" class="project-stars-forks" target="_blank" rel="noreferrer" title="{{ repository.forks_count }} {% if repository.forks_count == 1 %}fork{% else %}forks{% endif %} on GitHub">
+                <a href="{{ repository.html_url }}/network/members" class="project-stars-forks" target="_blank" rel="noreferrer" title="{% if repository.forks_count == 1 %}{{ t.projects.fork_one | replace: '%n%', repository.forks_count }}{% else %}{{ t.projects.fork_many | replace: '%n%', repository.forks_count }}{% endif %}">
                   <svg class="icon-stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M6 7.2V9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.2M12 12v4.8"/></svg>
                   {{ repository.forks_count }}
                 </a>
@@ -104,11 +109,11 @@
           <div class="project-links">
             {% if repository.homepage != "" and repository.homepage != nil %}
               <a class="highlight-link" href="{{repository.homepage}}" target="_blank" rel="noreferrer">
-                Demo
+                {{ t.projects.demo }}
               </a>
             {% endif %}
             <a class="highlight-link" href="{{repository.html_url}}" target="_blank" rel="noreferrer">
-              Github
+              {{ t.projects.github }}
             </a>
           </div>
           

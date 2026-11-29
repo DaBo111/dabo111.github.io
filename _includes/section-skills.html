@@ -1,18 +1,18 @@
-<h1 class="title">{{site.skills_title}}</h1>
+<h1 class="title">{{ t.titles.skills | default: site.skills_title }}</h1>
 
 <div id="skills">
   <input type="radio" id="natural-language" name="filter" checked />
-  <label class="filter-button neumorphism-button" for="natural-language">Natural Languages</label>
+  <label class="filter-button neumorphism-button" for="natural-language">{{ t.skills.natural_languages }}</label>
   <input type="radio" id="language" name="filter" />
-  <label class="filter-button neumorphism-button" for="language">Languages</label>
+  <label class="filter-button neumorphism-button" for="language">{{ t.skills.languages }}</label>
   <input type="radio" id="tool" name="filter" />
-  <label class="filter-button neumorphism-button" for="tool">Tools</label>
+  <label class="filter-button neumorphism-button" for="tool">{{ t.skills.tools }}</label>
 
   <div class="skills-container">
     {% assign sorted_natural_languages = site.data.skills-natural-languages | sort: 'weight' | reverse %}
     {% for language in sorted_natural_languages %}
       <div class="skill-item" skill-type="natural-language" data-aos="fade-up">
-        <span class="skill-name">{{language.name}}</span>
+        <span class="skill-name">{{ t.natural_languages[language.name] | default: language.name }}</span>
         <div class="skill-dots">
           {% for i in (1..5) %}
             {% assign half_step = i | minus: 0.5 %}

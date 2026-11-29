@@ -1,5 +1,10 @@
+{%- comment %} Language of this page (index.html, fr/, zh/, vi/) and its strings from _data/i18n.yml {% endcomment -%}
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign site_description = t.description | default: site.description -%}
+{%- assign page_url = page.url | replace: 'index.html', '' | absolute_url -%}
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="{{ t.html_lang }}">
 
 <head>
   <meta charset="utf-8">
@@ -7,25 +12,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>{{ site.title }}</title>
-    <meta name="description" content="{{ site.description }}">
+    <meta name="description" content="{{ site_description }}">
   <meta name="keywords" content="portfolio, Dat Nguyen Tien Hoang, computer science, research, formal verification, model checking, multi-agent systems, stochastic games, swarm intelligence, École Polytechnique, MPRI, blog, skills, timeline, open source">
   <meta name="author" content="Dat Nguyen Tien Hoang">
   <meta name="robots" content="index, follow">
   
   <!-- Canonical URL -->
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+  <link rel="canonical" href="{{ page_url }}">
+  <!-- The same page in the other languages -->
+  {%- for pair in site.data.i18n %}
+  <link rel="alternate" hreflang="{{ pair[1].html_lang }}" href="{{ pair[1].path | absolute_url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
 
     <!-- Open Graph tags -->
     <meta property="og:title" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:description" content="{{ site_description }}">
+    <meta property="og:locale" content="{{ t.og_locale }}">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dabo111.github.io/">
+    <meta property="og:url" content="{{ page_url }}">
     <meta property="og:image" content="https://dabo111.github.io/assets/img/projects/personal_web.png">
 
     <!-- Twitter Card tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ site.title }}">
-    <meta name="twitter:description" content="{{ site.description }}">
+    <meta name="twitter:description" content="{{ site_description }}">
     <meta name="twitter:image" content="https://dabo111.github.io/assets/img/projects/personal_web.png">
 
     <!-- JSON-LD Structured Data -->
@@ -52,7 +63,7 @@
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vrije Universiteit Amsterdam", "url": "https://vu.nl/" },
       "award": [{% for award in site.data.awards %}{{ award.name | append: ', ' | append: award.issuer | append: ', ' | append: award.year | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
       "knowsAbout": ["Formal verification", "Model checking", "Multi-agent systems", "Stochastic games", "Runtime verification", "Swarm intelligence", "Combinatorics"],
-      "description": "{{ site.description }}"
+      "description": {{ site_description | jsonify }}
     }
     </script>
 
@@ -65,6 +76,8 @@
   <link rel="stylesheet" href="{{ "/assets/css/vendors.min.css" | prepend: site.baseurl }}">
 
   <script src="{{ "/assets/js/vendors.min.js" | prepend: site.baseurl }}"></script>
+  <!-- Strings the scripts show, in this page's language -->
+  <script>window.SITE_I18N = {{ t.js | jsonify }}; window.SITE_BASEURL = {{ site.baseurl | jsonify }};</script>
   <script src="{{ "/assets/js/app.min.js" | prepend: site.baseurl }}"></script>
 
   <!-- Google tag (gtag.js) -->
@@ -120,17 +133,33 @@
   
   <!-- Bug Report Button -->
   <div class="bug-report-button">
-    <button id="bug-report-btn" title="Report a bug or issue">
+    <button id="bug-report-btn" title="{{ t.bug.button }}" aria-label="{{ t.bug.button }}">
       🐛
     </button>
   </div>
   
+  <!-- Language switcher: the same page in the other languages -->
+  <div class="lang-switch">
+    <details>
+      <summary title="{{ t.language }}" aria-label="{{ t.language }}">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9z"/></svg>
+        <span class="lang-current">{{ t.label }}</span>
+      </summary>
+      <ul class="lang-menu">
+        {%- for pair in site.data.i18n %}
+          {%- assign L = pair[1] %}
+          <li><a href="{{ L.path | prepend: site.baseurl }}" hreflang="{{ L.html_lang }}" lang="{{ L.html_lang }}"{% if pair[0] == lang %} class="active" aria-current="page"{% endif %}>{{ L.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </details>
+  </div>
+
   <!-- Bug Report Modal -->
   <div id="bug-report-modal" class="bug-modal">
     <div class="bug-modal-content">
       <div class="bug-modal-header">
-        <h2>🐛 Report a Bug</h2>
-        <button class="bug-modal-close" id="bug-modal-close">&times;</button>
+        <h2>🐛 {{ t.bug.title }}</h2>
+        <button class="bug-modal-close" id="bug-modal-close" aria-label="{{ t.bug.close }}">&times;</button>
       </div>
       <div class="bug-form-container">
         <form id="bug-report-form" 
@@ -139,33 +168,33 @@
               target="hidden_iframe">
           
           <div class="form-group">
-            <label for="bug-title">Bug Title *</label>
+            <label for="bug-title">{{ t.bug.title_label }}</label>
             <input type="text" 
                    id="bug-title" 
                    name="entry.1026331850" 
-                   placeholder="Brief description of the bug" 
+                   placeholder="{{ t.bug.title_placeholder }}" 
                    required>
           </div>
           
           <div class="form-group">
-            <label for="bug-description">Bug Description *</label>
+            <label for="bug-description">{{ t.bug.description_label }}</label>
             <textarea id="bug-description" 
                       name="entry.318105923" 
-                      placeholder="Detailed description of what happened, what you expected, and steps to reproduce" 
+                      placeholder="{{ t.bug.description_placeholder }}" 
                       rows="4" 
                       required></textarea>
           </div>
           
           <div class="form-group">
-            <label for="bug-details">Other Details</label>
+            <label for="bug-details">{{ t.bug.details_label }}</label>
             <textarea id="bug-details" 
                       name="entry.1650897734" 
-                      placeholder="Browser, device, or any other relevant information (optional)" 
+                      placeholder="{{ t.bug.details_placeholder }}" 
                       rows="3"></textarea>
           </div>
           
           <div class="form-actions">
-            <button type="submit" class="submit-btn">Submit Bug Report</button>
+            <button type="submit" class="submit-btn">{{ t.bug.submit }}</button>
           </div>
         </form>
       </div>
@@ -174,7 +203,7 @@
   
   <!-- Floating Navigation Menu -->
   <nav id="floating-nav" class="floating-nav">
-    <button class="nav-arrow nav-arrow-left" id="nav-arrow-left" aria-label="Scroll left">
+    <button class="nav-arrow nav-arrow-left" id="nav-arrow-left" aria-label="{{ t.nav.scroll_left }}">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
         <path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
       </svg>
@@ -182,29 +211,29 @@
     <div class="nav-menu-wrapper">
       <ul class="nav-menu">
         {%if site.show_aboutme_card %}
-          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#about" class="nav-link">{{ t.nav.about }}</a></li>
         {% endif %}
         {%if site.show_timeline_card %}
-          <li><a href="#timeline" class="nav-link">Timeline</a></li>
+          <li><a href="#timeline" class="nav-link">{{ t.nav.timeline }}</a></li>
         {% endif %}
         {%if site.show_research_card %}
-          <li><a href="#research" class="nav-link">Research</a></li>
+          <li><a href="#research" class="nav-link">{{ t.nav.research }}</a></li>
         {% endif %}
         {%if site.show_opensource_card %}
-          <li><a href="#opensource" class="nav-link">Projects</a></li>
+          <li><a href="#opensource" class="nav-link">{{ t.nav.projects }}</a></li>
         {% endif %}
         {%if site.show_skills_card %}
-          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#skills" class="nav-link">{{ t.nav.skills }}</a></li>
         {% endif %}
         {%if site.show_blogs_card %}
-          <li><a href="#blogs" class="nav-link">Blogs</a></li>
+          <li><a href="#blogs" class="nav-link">{{ t.nav.blogs }}</a></li>
         {% endif %}
         {%if site.show_contact_card %}
-          <li><a href="#contact" class="nav-link">Contact</a></li>
+          <li><a href="#contact" class="nav-link">{{ t.nav.contact }}</a></li>
         {% endif %}
       </ul>
     </div>
-    <button class="nav-arrow nav-arrow-right" id="nav-arrow-right" aria-label="Scroll right">
+    <button class="nav-arrow nav-arrow-right" id="nav-arrow-right" aria-label="{{ t.nav.scroll_right }}">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
         <path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
       </svg>

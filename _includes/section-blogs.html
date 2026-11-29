@@ -1,10 +1,10 @@
 {% if site.show_blogs_card %}
-  <h1 class="title"><span>{{site.blogs_title}}</span></h1>
+  <h1 class="title"><span>{{ t.titles.blogs | default: site.blogs_title }}</span></h1>
   
   {% if site.blogs_view_mode == "by_year" %}
     <!-- Category Filter Buttons -->
     <div class="blogs-filters category-filters" data-aos="fade-down">
-      <button class="filter-btn neumorphism-button active" data-category="all">All Categories</button>
+      <button class="filter-btn neumorphism-button active" data-category="all">{{ t.blogs.all_categories }}</button>
       {% if site.data.blogs and site.data.blogs.size > 0 %}
         {% assign blog_categories = site.data.blogs | map: 'category' | uniq | sort %}
         {% for category in blog_categories %}
@@ -62,8 +62,8 @@
           <!-- Description with expand/collapse -->
           <div class="project-desc-wrapper">
             <p class="project-desc">
-              <span class="desc-preview">{{ blog.descr | truncatewords: 25 }}{% assign word_count = blog.descr | number_of_words %}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">See more</button>{% endif %}</span>
-              <span class="desc-full" style="display: none;">{{ blog.descr }}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">See less</button>{% endif %}</span>
+              <span class="desc-preview">{{ blog.descr | truncatewords: 25 }}{% assign word_count = blog.descr | number_of_words %}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">{{ t.research.see_more }}</button>{% endif %}</span>
+              <span class="desc-full" style="display: none;">{{ blog.descr }}{% if word_count > 25 %}<button class="see-more-btn" onclick="toggleDescription(this)">{{ t.research.see_less }}</button>{% endif %}</span>
             </p>
           </div>
           
@@ -71,7 +71,7 @@
           {% if blog.demo %}
             <div class="blog-link">
               <a class="highlight-link" href="{{ blog.demo }}" target="_blank" rel="noreferrer">
-                Read More
+                {{ t.blogs.read_more }}
               </a>
             </div>
           {% endif %}
@@ -89,7 +89,7 @@
     {% else %}
       <!-- No blogs available -->
       <div class="coming-soon-text">
-        <p>Coming soon.</p>
+        <p>{{ t.blogs.coming_soon }}</p>
       </div>
     {% endif %}
   </div>

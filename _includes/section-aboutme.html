@@ -1,18 +1,22 @@
-<h1 class="title">{{site.about_me_title}}</h1>
+<h1 class="title">{{ t.titles.about | default: site.about_me_title }}</h1>
 <div class="about-me-content" data-aos="fade-down">
   {% if site.about_me_photo and site.about_me_photo != "" %}
-    <img src="{{ '/assets/img/' | append: site.about_me_photo | prepend: site.baseurl }}" 
-         alt="About me photo" 
+    <img src="{{ '/assets/img/' | append: site.about_me_photo | prepend: site.baseurl }}"
+         alt="About me photo"
          class="about-me-photo">
   {% endif %}
-  <p class="description">{{site.about_me_description}}</p>
+  <p class="description">{{ t.about_me_description | default: site.about_me_description }}</p>
 </div>
 
 {% if site.data.awards and site.data.awards.size > 0 %}
   <div class="awards" data-aos="fade-up">
-    <h2 class="awards-title">Honours &amp; Awards</h2>
+    <h2 class="awards-title">{{ t.titles.awards }}</h2>
     <ul class="awards-list">
       {% for award in site.data.awards %}
+        {%- comment %} Fields in this page's language, falling back to English {% endcomment -%}
+        {%- assign tr = award.i18n[lang] -%}
+        {%- assign award_name = tr.name | default: award.name -%}
+        {%- assign award_link_text = tr.link_text | default: award.link_text -%}
         <li class="award-card">
           <span class="award-icon" aria-hidden="true">{{ award.icon | default: '🏆' }}</span>
           <div class="award-body">
@@ -20,28 +24,29 @@
               <h3 class="award-name">
                 {%- if award.url -%}
                   {%- capture award_link -%}
-                    <a href="{{ award.url }}" target="_blank" rel="noreferrer">{{ award.link_text | default: award.name }}</a>
+                    <a href="{{ award.url }}" target="_blank" rel="noreferrer">{{ award_link_text | default: award_name }}</a>
                   {%- endcapture -%}
-                  {%- if award.link_text -%}
-                    {{ award.name | replace: award.link_text, award_link }}
+                  {%- if award_link_text -%}
+                    {{ award_name | replace: award_link_text, award_link }}
                   {%- else -%}
                     {{ award_link }}
                   {%- endif -%}
                 {%- else -%}
-                  {{ award.name }}
+                  {{ award_name }}
                 {%- endif -%}
               </h3>
               <span class="award-year">{{ award.year }}</span>
             </div>
             <div class="award-issuer">
               {%- if award.issuer_url -%}
-                <a href="{{ award.issuer_url }}" target="_blank" rel="noreferrer">{{ award.issuer }}</a>
+                <a href="{{ award.issuer_url }}" target="_blank" rel="noreferrer">{{ tr.issuer | default: award.issuer }}</a>
               {%- else -%}
-                {{ award.issuer }}
+                {{ tr.issuer | default: award.issuer }}
               {%- endif -%}
             </div>
-            {% if award.description %}
-              <p class="award-desc">{{ award.description }}</p>
+            {% assign award_description = tr.description | default: award.description %}
+            {% if award_description %}
+              <p class="award-desc">{{ award_description }}</p>
             {% endif %}
           </div>
         </li>
