@@ -26,10 +26,10 @@
       description: Pour mon stage de recherche à Télécom Paris sur la vérification formelle des systèmes multi-agents, noté 20/20.
     zh:
       issuer: 巴黎综合理工学院校友会（AX）
-      description: 表彰我在巴黎电信学院（Télécom Paris）完成的多智能体系统形式化验证研究实习，成绩 20/20。
+      description: 表彰我在巴黎电信学院（Télécom Paris）完成的多智能体系统形式化验证研究实习（成绩 20/20）。
     vi:
       issuer: Hội cựu sinh viên École Polytechnique (AX)
-      description: Trao cho kỳ thực tập nghiên cứu của mình tại Télécom Paris về kiểm chứng hình thức các hệ đa tác tử, đạt điểm 20/20.
+      description: Dành cho kỳ thực tập nghiên cứu của mình tại Télécom Paris về kiểm chứng hình thức cho hệ đa tác tử, đạt điểm 20/20.
 
 - name: Cum Laude and Honours Programme
   link_text: Honours Programme
@@ -41,15 +41,15 @@
   description: B.Sc. Artificial Intelligence, with a bachelor's thesis graded 9.5/10 and published at WIVACE 2024.
   i18n:
     fr:
-      name: Mention Cum Laude et Programme Honours
-      link_text: Programme Honours
-      description: Licence (B.Sc.) en intelligence artificielle, avec un mémoire de fin d'études noté 9,5/10 et publié à WIVACE 2024.
+      name: Mention Cum Laude et Honours Programme
+      link_text: Honours Programme
+      description: Licence (B.Sc.) en intelligence artificielle, avec un mémoire de licence noté 9,5/10 et publié à WIVACE 2024.
     zh:
-      name: Cum Laude 荣誉毕业及荣誉课程
-      link_text: 荣誉课程
+      name: 以优异成绩毕业（Cum Laude）及荣誉项目
+      link_text: 荣誉项目
       issuer: 阿姆斯特丹自由大学（Vrije Universiteit Amsterdam）
-      description: 人工智能理学学士，毕业论文成绩 9.5/10，并发表于 WIVACE 2024。
+      description: 人工智能理学学士，学士论文成绩 9.5/10，并发表于 WIVACE 2024。
     vi:
       name: Tốt nghiệp Cum Laude và Chương trình Honours
       link_text: Chương trình Honours
-      description: Cử nhân Trí tuệ nhân tạo, khoá luận tốt nghiệp đạt 9.5/10 và được công bố tại WIVACE 2024.
+      description: Cử nhân Trí tuệ nhân tạo; khoá luận tốt nghiệp đạt 9,5/10 và được công bố tại WIVACE 2024.

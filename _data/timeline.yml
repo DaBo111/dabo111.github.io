@@ -67,17 +67,17 @@
         fr:
           title: Stage de recherche
           topic: Vérification formelle des systèmes multi-agents
-          details: Séjour de recherche à l'Université d'Aberdeen (juil. 2026). Noté 20/20.
+          details: Séjour de recherche à l'Université d'Aberdeen (juillet 2026). Stage noté 20/20.
         zh:
           title: 研究实习生
           short: 研究实习
           topic: 多智能体系统的形式化验证
-          details: 赴阿伯丁大学进行研究访问（2026 年 7 月）。成绩 20/20。
+          details: 赴英国阿伯丁大学访问研究（2026 年 7 月）。实习成绩 20/20。
         vi:
           title: Thực tập sinh nghiên cứu
           short: Thực tập nghiên cứu
-          topic: Kiểm chứng hình thức các hệ đa tác tử
-          details: Chuyến thăm nghiên cứu tại Đại học Aberdeen (07/2026). Đạt điểm 20/20.
+          topic: Kiểm chứng hình thức cho hệ đa tác tử
+          details: Đợt nghiên cứu ngắn hạn tại Đại học Aberdeen (07/2026). Kỳ thực tập đạt điểm 20/20.
 
 - name: École Polytechnique
   # &shy; is a soft hyphen: narrow phone cards may break the long word there
@@ -139,13 +139,13 @@
       i18n:
         fr:
           title: Data scientist
-          topic: Détection d'anomalies par ML sur des séries temporelles électriques de moteurs
+          topic: Détection d'anomalies par apprentissage automatique sur les séries temporelles des signaux électriques de moteurs
         zh:
           title: 数据科学家
-          topic: 基于机器学习的电机电气时间序列异常检测
+          topic: 基于机器学习的电机电气信号时序异常检测
         vi:
-          title: Nhà khoa học dữ liệu
-          topic: Phát hiện bất thường bằng ML trên chuỗi thời gian điện của động cơ
+          title: Data Scientist
+          topic: Phát hiện bất thường bằng học máy trên chuỗi thời gian tín hiệu điện của động cơ
     - title: Data Analyst Intern
       topic: Electrical Signature Analysis
       type: experience
@@ -159,15 +159,15 @@
         fr:
           title: Stage de data analyst
           short: Stage data analyst
-          topic: Analyse de signature électrique
+          topic: Analyse de la signature électrique (ESA)
         zh:
           title: 数据分析实习生
           short: 数据分析实习
-          topic: 电气特征分析
+          topic: 电气特征分析（ESA）
         vi:
-          title: Thực tập sinh phân tích dữ liệu
-          short: Thực tập phân tích dữ liệu
-          topic: Phân tích đặc trưng tín hiệu điện (ESA)
+          title: Thực tập sinh Data Analyst
+          short: Thực tập Data Analyst
+          topic: Phân tích đặc trưng điện (ESA)
 
 - name: Vrije Universiteit Amsterdam
   short: VU Amsterdam
@@ -187,16 +187,16 @@
             fr:
               name: Mention Cum Laude
             zh:
-              name: Cum Laude 荣誉毕业
+              name: 以优异成绩毕业（Cum Laude）
             vi:
               name: Tốt nghiệp Cum Laude
         - name: Honours Programme
           url: https://vu.nl/en/education/more-about/honours-programme-faculty-of-science
           i18n:
             fr:
-              name: Programme Honours
+              name: Honours Programme
             zh:
-              name: 荣誉课程
+              name: 荣誉项目
             vi:
               name: Chương trình Honours
       details: Thesis (9.5/10) on collective perception in robot swarms, published at WIVACE 2024.
@@ -207,15 +207,15 @@
         fr:
           title: Licence (B.Sc.) en intelligence artificielle
           short: Licence IA
-          details: Mémoire (9,5/10) sur la perception collective dans les essaims de robots, publié à WIVACE 2024.
+          details: Mémoire de licence (9,5/10) sur la perception collective dans les essaims de robots, publié à WIVACE 2024.
         zh:
           title: 人工智能理学学士（B.Sc.）
           short: 人工智能学士
-          details: 毕业论文（9.5/10）研究机器人群体的集体感知，发表于 WIVACE 2024。
+          details: 学士论文（9.5/10）研究机器人集群中的集体感知，发表于 WIVACE 2024。
         vi:
           title: Cử nhân (B.Sc.) Trí tuệ nhân tạo
           short: Cử nhân AI
-          details: Khoá luận (9.5/10) về nhận thức tập thể trong bầy robot, đã công bố tại WIVACE 2024.
+          details: Khoá luận tốt nghiệp (9,5/10) về nhận thức tập thể trong bầy robot, được công bố tại WIVACE 2024.
     - title: Teaching Assistant
       topic: Mini-lectures, workgroups and grading in 7 BSc AI courses (part-time)
       type: experience
@@ -229,12 +229,12 @@
         - Python
       i18n:
         fr:
-          title: Assistanat d'enseignement (TA)
-          short: Assistanat d'enseignement
-          topic: Mini-cours, travaux dirigés et correction dans 7 cours de licence en IA (temps partiel)
+          title: Chargé de TD (assistant d'enseignement)
+          short: Chargé de TD
+          topic: Mini-cours, TD et correction de copies pour 7 cours de la licence en IA (temps partiel)
         zh:
           title: 助教
-          topic: 在 7 门人工智能本科课程中讲授小型讲座、带领讨论课并批改作业（兼职）
+          topic: 兼职担任 7 门人工智能本科课程的助教：讲授小课、带习题课并批改作业
         vi:
           title: Trợ giảng
-          topic: Giảng bài ngắn, hướng dẫn nhóm và chấm bài cho 7 môn cử nhân AI (bán thời gian)
+          topic: Dạy các bài giảng ngắn, phụ trách các buổi bài tập nhóm và chấm bài cho 7 môn của chương trình cử nhân AI (bán thời gian)

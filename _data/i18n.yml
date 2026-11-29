@@ -109,10 +109,10 @@ fr:
   og_locale: fr_FR
   path: /fr/
   language: Langue
-  description: "En M2 MPRI à l'École polytechnique et en PhD Track Data & IA à l'Institut Polytechnique de Paris, avec des recherches sur la vérification formelle des systèmes multi-agents."
+  description: "Étudiant en M2 MPRI à l'École polytechnique et en PhD Track Data & IA à l'Institut Polytechnique de Paris. Recherche : vérification formelle des systèmes multi-agents."
   about_me_description: >-
-    Salut ! Moi, c'est Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/, bon courage pour la prononciation 😜). Mon truc : les essaims artificiels autonomes et auto-organisés, et les systèmes multi-agents décentralisés. Je suis actuellement en M2 du master MPRI d'informatique théorique à l'École polytechnique, dans le cadre du PhD Track en Data & IA de l'Institut Polytechnique de Paris. Mes recherches portent sur la vérification formelle des systèmes multi-agents (model checking ; logiques temporelles, stratégiques et stochastiques ; jeux stochastiques). Mon stage de recherche de 2026 sur ce sujet précis, à Télécom Paris avec un séjour de recherche à l'Université d'Aberdeen, a reçu le <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>.<br><br>Les mathématiques, la physique et tout ce qui touche à l'espace éveillent aussi ma curiosité. J'aime aussi jouer de la guitare et chanter, même si, pour le bien de vos oreilles, mieux vaut ne pas faire partie du public...<br><br>Je présenterai ici les projets que j'entreprendrai (j'espère !) ; je compte aussi publier quelques avis (déjantés ?) sur divers sujets dans la <a href="#blogs" class="highlight-link">section Blog</a> ¯\_(ツ)_/¯.
-  contact_description: "Si vous souhaitez me contacter, n'hésitez pas à m'écrire par e-mail ou à me retrouver sur LinkedIn 🥺 !"
+    Salut ! Moi, c'est Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/, bon courage pour la prononciation 😜). Un geek passionné par les essaims artificiels autonomes et auto-organisés, et par les systèmes multi-agents décentralisés. Je suis actuellement en M2 du master MPRI (informatique théorique) à l'École polytechnique, dans le cadre du PhD Track Data & IA de l'Institut Polytechnique de Paris. Mes recherches portent sur la vérification formelle des systèmes multi-agents (model checking ; logiques temporelles, stratégiques et stochastiques ; jeux stochastiques). Mon stage de recherche de 2026, consacré justement à ce sujet et effectué à Télécom Paris avec un séjour de recherche à l'Université d'Aberdeen, a été récompensé par le <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>.<br><br>Les maths, la physique et tout ce qui touche à l'espace me passionnent aussi. J'aime également jouer de la guitare et chanter, mais pour le bien de vos oreilles, mieux vaut ne pas être dans le public...<br><br>Je publierai ici mes futurs projets (si tout va bien !), ainsi que quelques avis (un peu perchés ?) sur des sujets variés dans la <a href="#blogs" class="highlight-link">section Blog</a> ¯\_(ツ)_/¯.
+  contact_description: "Pour me contacter, n'hésitez pas à m'écrire par e-mail ou à m'ajouter sur LinkedIn 🥺 !"
   nav:
     about: À propos
     timeline: Parcours
@@ -127,7 +127,7 @@ fr:
   email: E-mail
   titles:
     about: À propos
-    awards: Distinctions et prix
+    awards: Prix et distinctions
     timeline: Formation et expérience
     research: Recherche
     projects: Projets
@@ -135,8 +135,8 @@ fr:
     blogs: Blog
     contact: Contact
   timeline:
-    cv_sentence: "Pour plus d'informations, jetez un œil à mon %cv%."
-    cv_link: curriculum vitae
+    cv_sentence: "Pour en savoir plus, consultez mon %cv%."
+    cv_link: CV
     education: Formation
     experience: Expérience
     present: aujourd'hui
@@ -147,7 +147,7 @@ fr:
     preprint: Prépublication
     conference: Conférence
     journal: Revue
-    under_review: En évaluation
+    under_review: En cours d'évaluation
     research: Recherche
     see_more: Voir plus
     see_less: Voir moins
@@ -166,31 +166,31 @@ fr:
     fork_many: "%n% forks sur GitHub"
   skills:
     natural_languages: Langues
-    languages: Langages
+    languages: Langages de programmation
     tools: Outils
   blogs:
     all_categories: Toutes les catégories
     read_more: Lire la suite
     coming_soon: Bientôt disponible.
   footer:
-    designed: "&copy; 2020 Conçu et développé par %longdo% | Personnalisé au feeling avec %copilot%"
-    built: "Construit avec %jekyll% et hébergé par %pages%"
+    designed: "&copy; 2020 Conception et développement : %longdo% | Remanié en vibe coding avec %copilot%"
+    built: "Réalisé avec %jekyll%, hébergé sur %pages%"
   bug:
-    button: Signaler un bug ou un problème
+    button: Signaler un bug
     title: Signaler un bug
     close: Fermer
     title_label: Titre du bug *
-    title_placeholder: Brève description du bug
+    title_placeholder: Le bug en quelques mots
     description_label: Description du bug *
-    description_placeholder: Ce qui s'est passé, ce que vous attendiez et comment reproduire le problème
-    details_label: Autres détails
+    description_placeholder: Ce qui s'est passé, ce à quoi vous vous attendiez et les étapes pour reproduire le bug
+    details_label: Informations complémentaires
     details_placeholder: Navigateur, appareil ou toute autre information utile (facultatif)
     submit: Envoyer le signalement
   js:
     bug_submitting_title: Envoi du signalement…
-    bug_submitting_text: Patientez pendant que j'essaie de faire marcher Google Forms…
+    bug_submitting_text: Patientez, j'essaie de faire fonctionner Google Forms…
     bug_submitted_title: Signalement envoyé !
-    bug_submitted_text: Merci pour votre retour ! Je promets de faire de mon mieux pour corriger ça 🙂‍↕️.
+    bug_submitted_text: Merci pour votre retour ! Promis, je ferai de mon mieux pour corriger ça 🙂‍↕️.
     bug_closing_text: Cette fenêtre se fermera automatiquement dans 3 secondes.
   categories:
     Formal Verification: Vérification formelle
@@ -231,10 +231,10 @@ zh:
   og_locale: zh_CN
   path: /zh/
   language: 语言
-  description: "巴黎综合理工学院 MPRI 硕士（M2）学生，巴黎理工学院数据与人工智能 PhD Track 成员，研究多智能体系统的形式化验证。"
+  description: "巴黎综合理工学院 MPRI 硕士二年级（M2）学生，就读于巴黎理工学院数据与人工智能 PhD Track（硕博贯通项目），研究方向为多智能体系统的形式化验证。"
   about_me_description: >-
-    你好！我叫 Dat Nguyen Tien Hoang（Dat，/ɗaâˀt/，祝你读对 😜）。一个痴迷于自主、自组织的人工群体（swarm）和去中心化多智能体系统的书呆子。目前我是巴黎综合理工学院（École Polytechnique）MPRI 理论计算机科学硕士项目的 M2 学生，同时就读于巴黎理工学院（Institut Polytechnique de Paris）的数据与人工智能 PhD Track。我的研究方向是多智能体系统的形式化验证（模型检测；时序逻辑、策略逻辑与随机逻辑；随机博弈）。我 2026 年围绕这一主题的研究实习在巴黎电信学院（Télécom Paris）完成，期间还赴阿伯丁大学进行了研究访问，并荣获 <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>（巴黎综合理工学院校友会奖）。<br><br>数学、物理以及一切与太空有关的东西也让我很感兴趣。我还喜欢弹吉他和唱歌，不过为了大家的耳朵着想，最好还是别当我的听众……<br><br>我会在这个网站上更新今后（希望能）开展的项目；也会在<a href="#blogs" class="highlight-link">博客板块</a>发表一些关于各种话题的（离谱的？）看法 ¯\_(ツ)_/¯。
-  contact_description: "如果想联系我，欢迎发邮件，或在 LinkedIn 上与我建立联系 🥺！"
+    你好！我叫 Dat Nguyen Tien Hoang（Dat，/ɗaâˀt/，发音就靠你自己了 😜）。一个痴迷于自主、自组织的人工集群（swarm）和去中心化多智能体系统的理工宅。目前我在巴黎综合理工学院（École Polytechnique）攻读理论计算机科学方向的 MPRI 硕士，现为硕士二年级（M2），同时就读于巴黎理工学院（Institut Polytechnique de Paris）的数据与人工智能 PhD Track。我的研究方向是多智能体系统的形式化验证（模型检测；时序逻辑、策略逻辑与随机逻辑；随机博弈）。2026 年，我围绕这一课题在巴黎电信学院（Télécom Paris）完成了研究实习，其间赴英国阿伯丁大学进行研究访问；这段实习获得了 <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>（巴黎综合理工学院校友会奖）。<br><br>数学、物理以及一切与宇宙有关的话题也很吸引我。我还喜欢弹吉他、唱歌，不过为了你的耳朵着想，最好还是别来当听众……<br><br>以后（但愿）会做的项目都会更新在这个网站上；我也会在<a href="#blogs" class="highlight-link">博客板块</a>聊聊各种话题，发表一些（离谱的？）观点 ¯\_(ツ)_/¯。
+  contact_description: "想联系我的话，欢迎发邮件，或者在 LinkedIn 上加我 🥺！"
   nav:
     about: 关于
     timeline: 经历
@@ -257,10 +257,10 @@ zh:
     blogs: 博客
     contact: 联系
   timeline:
-    cv_sentence: "更多信息，请查看我的%cv%。"
+    cv_sentence: "想了解更多，请查看我的%cv%。"
     cv_link: 简历
-    education: 教育
-    experience: 经历
+    education: 教育背景
+    experience: 工作经历
     present: 至今
     month_format: "%year%年%m%月"
     months: [1月, 2月, 3月, 4月, 5月, 6月, 7月, 8月, 9月, 10月, 11月, 12月]
@@ -282,10 +282,10 @@ zh:
     others: 其他
     demo: 演示
     github: GitHub
-    star_one: "GitHub 上的 %n% 个星标"
-    star_many: "GitHub 上的 %n% 个星标"
-    fork_one: "GitHub 上的 %n% 个分叉"
-    fork_many: "GitHub 上的 %n% 个分叉"
+    star_one: "GitHub 上有 %n% 个星标"
+    star_many: "GitHub 上有 %n% 个星标"
+    fork_one: "GitHub 上有 %n% 个复刻"
+    fork_many: "GitHub 上有 %n% 个复刻"
   skills:
     natural_languages: 语言
     languages: 编程语言
@@ -295,24 +295,24 @@ zh:
     read_more: 阅读全文
     coming_soon: 敬请期待。
   footer:
-    designed: "&copy; 2020 由 %longdo% 设计与开发 | 借助 %copilot% 随性定制"
-    built: "使用 %jekyll% 构建，由 %pages% 托管"
+    designed: "&copy; 2020 由 %longdo% 设计开发 | 借助 %copilot% 以 vibe coding 方式改造"
+    built: "基于 %jekyll% 构建，托管于 %pages%"
   bug:
-    button: 报告错误或问题
-    title: 报告错误
+    button: 报告 Bug 或问题
+    title: 报告 Bug
     close: 关闭
-    title_label: 问题标题 *
-    title_placeholder: 简要描述该问题
-    description_label: 问题描述 *
-    description_placeholder: 详细描述发生了什么、你预期的结果，以及复现步骤
+    title_label: Bug 标题 *
+    title_placeholder: 用一句话描述这个 Bug
+    description_label: Bug 描述 *
+    description_placeholder: 请详细说明发生了什么、你预期的结果，以及复现步骤
     details_label: 其他信息
     details_placeholder: 浏览器、设备或其他相关信息（可选）
-    submit: 提交错误报告
+    submit: 提交 Bug 报告
   js:
-    bug_submitting_title: 正在提交错误报告……
-    bug_submitting_text: 请稍候，我正在努力让 Google 表单正常工作……
-    bug_submitted_title: 错误报告已提交！
-    bug_submitted_text: 感谢你的反馈！我保证会努力修复 🙂‍↕️。
+    bug_submitting_title: 正在提交 Bug 报告……
+    bug_submitting_text: 请稍候，我正在跟 Google 表单斗智斗勇……
+    bug_submitted_title: Bug 报告已提交！
+    bug_submitted_text: 感谢反馈！我保证会尽力修复 🙂‍↕️。
     bug_closing_text: 此窗口将在 3 秒后自动关闭。
   categories:
     Formal Verification: 形式化验证
@@ -339,7 +339,7 @@ zh:
     Swarm Intelligence: 群体智能
     Collective Perception: 集体感知
     Computational Intelligence: 计算智能
-    Automata & Complexity: 自动机与复杂性
+    Automata & Complexity: 自动机与计算复杂性
     Naming Game: 命名博弈
   natural_languages:
     English: 英语
@@ -353,10 +353,10 @@ vi:
   og_locale: vi_VN
   path: /vi/
   language: Ngôn ngữ
-  description: "Học viên M2 chương trình MPRI tại École Polytechnique và PhD Track ngành Dữ liệu & AI tại Institut Polytechnique de Paris, nghiên cứu kiểm chứng hình thức các hệ đa tác tử."
+  description: "Sinh viên năm hai thạc sĩ (M2) chương trình MPRI tại École Polytechnique, theo diện PhD Track ngành Dữ liệu & AI của Institut Polytechnique de Paris; nghiên cứu về kiểm chứng hình thức cho hệ đa tác tử."
   about_me_description: >-
-    Xin chào! Mình là Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/ — người Việt chắc đọc tên mình chuẩn hơn ai hết 😜). Chỉ là một mọt sách mê các bầy đàn nhân tạo tự trị, tự tổ chức và các hệ đa tác tử phi tập trung. Hiện mình đang học M2 chương trình thạc sĩ MPRI về Khoa học Máy tính lý thuyết tại École Polytechnique, trong khuôn khổ PhD Track ngành Dữ liệu & AI của Institut Polytechnique de Paris. Hướng nghiên cứu của mình là kiểm chứng hình thức các hệ đa tác tử (kiểm tra mô hình; logic thời gian, logic chiến lược và logic ngẫu nhiên; trò chơi ngẫu nhiên). Kỳ thực tập nghiên cứu năm 2026 của mình về đúng chủ đề này, tại Télécom Paris kèm một chuyến thăm nghiên cứu ở Đại học Aberdeen, đã được trao <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>.<br><br>Toán học, vật lý và mọi thứ liên quan đến vũ trụ cũng khiến mình tò mò. Mình còn thích chơi guitar và hát, dù vì đôi tai của bạn, tốt nhất đừng ngồi dưới khán đài...<br><br>Mình sẽ cập nhật các dự án sắp tới (hy vọng là sẽ có) trên trang web này; và sẽ đăng vài quan điểm (hơi điên?) về đủ thứ chủ đề trong <a href="#blogs" class="highlight-link">mục Blog</a> ¯\_(ツ)_/¯.
-  contact_description: "Nếu muốn liên lạc, cứ thoải mái gửi email hoặc kết nối với mình trên LinkedIn nhé 🥺!"
+    Xin chào! Mình là Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/ — người Việt chắc đọc tên mình chuẩn hơn ai hết 😜). Một đứa nerd chính hiệu, mê các bầy đàn nhân tạo tự chủ, tự tổ chức và các hệ đa tác tử phi tập trung. Hiện mình đang học năm hai thạc sĩ (M2) chương trình MPRI, chuyên ngành khoa học máy tính lý thuyết, tại École Polytechnique, theo diện PhD Track ngành Dữ liệu & AI của Institut Polytechnique de Paris. Hướng nghiên cứu của mình là kiểm chứng hình thức cho hệ đa tác tử (model checking; logic thời gian, logic chiến lược và logic ngẫu nhiên; trò chơi ngẫu nhiên). Kỳ thực tập nghiên cứu năm 2026 của mình về đúng chủ đề này tại Télécom Paris, kèm một đợt nghiên cứu ngắn hạn ở Đại học Aberdeen, đã được trao giải <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>.<br><br>Toán, vật lý và mọi thứ liên quan đến vũ trụ cũng làm mình tò mò. Mình còn thích chơi guitar và hát, nhưng vì sức khoẻ đôi tai của bạn, tốt nhất đừng làm khán giả của mình...<br><br>Mình sẽ cập nhật các dự án sắp tới (hy vọng là sẽ có) trên trang này; thỉnh thoảng cũng sẽ đăng vài quan điểm (hơi khùng?) về đủ thứ chủ đề ở <a href="#blogs" class="highlight-link">mục Blog</a> ¯\_(ツ)_/¯.
+  contact_description: "Nếu muốn liên lạc với mình, cứ thoải mái gửi email hoặc kết nối qua LinkedIn nhé 🥺!"
   nav:
     about: Giới thiệu
     timeline: Hành trình
@@ -371,7 +371,7 @@ vi:
   email: Email
   titles:
     about: Giới thiệu
-    awards: Danh hiệu & Giải thưởng
+    awards: Thành tích & Giải thưởng
     timeline: Học vấn & Kinh nghiệm
     research: Nghiên cứu
     projects: Dự án
@@ -388,7 +388,7 @@ vi:
     months: [Th1, Th2, Th3, Th4, Th5, Th6, Th7, Th8, Th9, Th10, Th11, Th12]
   research:
     all_years: Tất cả các năm
-    preprint: Bản thảo
+    preprint: Preprint
     conference: Hội nghị
     journal: Tạp chí
     under_review: Đang phản biện
@@ -398,7 +398,7 @@ vi:
     paper: Bài báo
     doi: DOI
     appendix: Phụ lục
-    coming_soon: Các dự án nghiên cứu sắp ra mắt.
+    coming_soon: Các dự án nghiên cứu sẽ sớm được cập nhật.
   projects:
     all: Tất cả
     others: Khác
@@ -417,8 +417,8 @@ vi:
     read_more: Đọc tiếp
     coming_soon: Sắp ra mắt.
   footer:
-    designed: "&copy; 2020 Thiết kế và phát triển bởi %longdo% | Tuỳ biến theo cảm hứng với %copilot%"
-    built: "Xây dựng bằng %jekyll% và chạy trên %pages%"
+    designed: "&copy; 2020 Thiết kế và phát triển bởi %longdo% | Tuỳ biến kiểu vibe coding cùng %copilot%"
+    built: "Xây dựng bằng %jekyll%, lưu trữ trên %pages%"
   bug:
     button: Báo lỗi hoặc sự cố
     title: Báo lỗi
@@ -432,7 +432,7 @@ vi:
     submit: Gửi báo lỗi
   js:
     bug_submitting_title: Đang gửi báo lỗi…
-    bug_submitting_text: Đợi chút nhé, mình đang cố làm cho Google Form chạy được…
+    bug_submitting_text: Đợi chút nhé, mình đang vật lộn để Google Form chịu chạy…
     bug_submitted_title: Đã gửi báo lỗi!
     bug_submitted_text: Cảm ơn bạn đã góp ý! Mình hứa sẽ cố gắng sửa lỗi này 🙂‍↕️.
     bug_closing_text: Cửa sổ này sẽ tự đóng sau 3 giây.
@@ -445,10 +445,10 @@ vi:
     Reinforcement Learning: Học tăng cường
     Others: Khác
   tags:
-    Model Checking: Kiểm tra mô hình
+    Model Checking: Model checking
     Stochastic Logics: Logic ngẫu nhiên
     Stochastic Games: Trò chơi ngẫu nhiên
-    Runtime Verification: Kiểm chứng thời gian chạy
+    Runtime Verification: Kiểm chứng lúc thực thi
     Multi-Agent Systems: Hệ đa tác tử
     Theoretical Computer Science: Khoa học máy tính lý thuyết
     Applied Mathematics: Toán ứng dụng
@@ -461,7 +461,7 @@ vi:
     Swarm Intelligence: Trí tuệ bầy đàn
     Collective Perception: Nhận thức tập thể
     Computational Intelligence: Trí tuệ tính toán
-    Automata & Complexity: Ôtômat và độ phức tạp
+    Automata & Complexity: Ôtômat và độ phức tạp tính toán
     Naming Game: Naming Game
   natural_languages:
     English: Tiếng Anh

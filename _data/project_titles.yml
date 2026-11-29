@@ -22,13 +22,13 @@ dabo111.github.io:
   i18n:
     fr:
       title: "Site personnel"
-      description: "*Ce* site personnel, adapté du thème Jekyll Neumorphism. J'y ai appris et développé des intuitions en conception web, UX et UI, tout en y mettant ma propre touche personnelle."
+      description: "*Ce* site personnel, adapté du thème Jekyll Neumorphism. Ce projet m'a permis d'apprendre la conception web et de me forger une intuition en UX et en UI, tout en y apportant ma touche personnelle."
     zh:
       title: "个人网站"
-      description: "*本*个人网站，改编自 Neumorphism 风格的 Jekyll 主题。在此过程中，我学习并积累了网页设计、用户体验（UX）和用户界面（UI）方面的直觉，同时融入了自己的风格与偏好。"
+      description: "也就是*本*站，基于 Neumorphism 风格的 Jekyll 主题改造而成。借此我学习了网页设计，培养了对用户体验（UX）和用户界面（UI）的直觉，同时也融入了自己的风格与喜好。"
     vi:
       title: "Trang web cá nhân"
-      description: "Chính trang web cá nhân *này*, được chỉnh sửa từ theme Jekyll Neumorphism. Qua đó mình học được và tích lũy trực giác về thiết kế web, UX và UI, đồng thời thể hiện phong cách và sở thích riêng."
+      description: "Chính là trang web *này*, được chỉnh sửa từ theme Jekyll Neumorphism. Qua dự án này mình học được nhiều về thiết kế web và rèn được cảm quan về UX/UI, đồng thời thể hiện phong cách và gu riêng của mình."
 
 MCTF:
   title: "Multi-Agent Capture-the-Flag"
@@ -37,14 +37,14 @@ MCTF:
   category: "Reinforcement Learning"
   i18n:
     fr:
-      title: "Capture du drapeau multi-agents"
-      description: "Projet du cours APM_5DA01_TP (systèmes multi-agents). Étend l'environnement Capture-the-Flag 2v2 du cours, une réimplémentation en C de PyQuaticus sur PufferLib, aux règles complètes du 3v3, puis entraîne les deux équipes avec MAPPO (un critique centralisé sur l'état global) et des récompenses façonnées."
+      title: "Capture the Flag multi-agents"
+      description: "Projet du cours APM_5DA01_TP (systèmes multi-agents). Étend l'environnement Capture the Flag 2v2 du cours (une réimplémentation en C de PyQuaticus sur PufferLib) aux règles complètes du 3v3, puis entraîne les deux équipes avec MAPPO (un critique centralisé sur l'état global) et du reward shaping."
     zh:
       title: "多智能体夺旗"
-      description: "APM_5DA01_TP（多智能体系统）课程项目。将课程提供的 2v2 夺旗（Capture-the-Flag）环境——基于 PufferLib、用 C 重新实现的 PyQuaticus——扩展为完整的 3v3 规则，并使用 MAPPO（基于全局状态的集中式评论家）和奖励塑形训练双方队伍。"
+      description: "APM_5DA01_TP（多智能体系统）课程项目。将课程提供的 2v2 夺旗（Capture-the-Flag）环境（基于 PufferLib、用 C 重写的 PyQuaticus）扩展到完整的 3v3 规则，并使用 MAPPO（以全局状态为输入的集中式 critic）配合奖励塑形（reward shaping）训练双方队伍。"
     vi:
       title: "Cướp cờ đa tác tử"
-      description: "Đồ án môn APM_5DA01_TP (hệ đa tác tử). Mở rộng môi trường Capture-the-Flag 2v2 của môn học (bản cài đặt lại PyQuaticus bằng C trên PufferLib) lên luật 3v3 đầy đủ, rồi huấn luyện cả hai đội bằng MAPPO (critic tập trung trên trạng thái toàn cục) và phần thưởng được định hình (reward shaping)."
+      description: "Đồ án môn APM_5DA01_TP (hệ đa tác tử). Mở rộng môi trường Capture-the-Flag 2v2 của môn học (bản viết lại PyQuaticus bằng C trên nền PufferLib) thành luật 3v3 đầy đủ, rồi huấn luyện cả hai đội bằng MAPPO (critic tập trung dùng trạng thái toàn cục) kết hợp reward shaping."
 
 k-plane-drawing:
   title: "k-Plane Graph Drawing Solver"
@@ -53,14 +53,14 @@ k-plane-drawing:
   category: "Algorithms"
   i18n:
     fr:
-      title: "Solveur de dessins de graphes k-planaires"
-      description: "Devoir du cours CSC_52062_EP Géométrie algorithmique (École polytechnique). Dessins de graphes à arêtes rectilignes qui minimisent le nombre maximal de croisements par arête (k-planarité) : deux algorithmes d'approximation à garanties prouvées (disposition circulaire ordonnée selon le vecteur de Fiedler, dessin récursif par séparateurs) et un post-traitement par recuit simulé adapté au critère minimax, avec un rapport couvrant des expériences de passage à l'échelle et d'ablation."
+      title: "Solveur de dessins k-planaires de graphes"
+      description: "Devoir du cours CSC_52062_EP Géométrie algorithmique (École polytechnique). Dessins rectilignes de graphes minimisant le nombre maximal de croisements par arête (k-planarité) : deux algorithmes d'approximation à garanties prouvées (disposition circulaire selon l'ordre de Fiedler, dessin récursif par séparateurs), un post-traitement par recuit simulé adapté au critère minimax, et un rapport présentant des expériences de passage à l'échelle et d'ablation."
     zh:
       title: "k-平面图绘制求解器"
-      description: "CSC_52062_EP 算法几何（巴黎综合理工学院）课程作业。研究使每条边上的最大交叉数最小化（k-平面性）的直线图绘制：两种具有理论保证的近似算法（按 Fiedler 向量排序的环形布局、递归分隔器绘制），以及一个面向最小化最大交叉数目标的模拟退火后处理器，并附有涵盖可扩展性实验和消融实验的报告。"
+      description: "CSC_52062_EP 算法几何（巴黎综合理工学院）课程作业。研究直线边图绘制，目标是最小化单条边上交叉数的最大值（k-平面性）：实现了两种具有可证明近似保证的算法（按 Fiedler 向量排序的环形布局、基于分隔集的递归绘制），以及针对 minimax 目标的模拟退火后处理，并附有可扩展性实验和消融实验的报告。"
     vi:
       title: "Bộ giải vẽ đồ thị k-phẳng"
-      description: "Bài tập lớn môn CSC_52062_EP Hình học thuật toán (École Polytechnique). Vẽ đồ thị bằng cạnh thẳng sao cho số giao điểm lớn nhất trên một cạnh là nhỏ nhất (tính k-phẳng): hai thuật toán xấp xỉ có bảo đảm được chứng minh (bố cục vòng tròn theo thứ tự Fiedler, vẽ đệ quy bằng tập phân tách) cùng bước hậu xử lý bằng mô phỏng tôi luyện hướng tới mục tiêu minimax, kèm báo cáo về các thí nghiệm mở rộng quy mô và ablation."
+      description: "Bài tập lớn môn CSC_52062_EP Hình học thuật toán (École Polytechnique). Vẽ đồ thị bằng các cạnh thẳng sao cho số giao điểm nhiều nhất trên một cạnh là nhỏ nhất (tính k-phẳng): hai thuật toán xấp xỉ có bảo đảm được chứng minh (bố cục vòng tròn theo thứ tự Fiedler, vẽ đệ quy dựa trên tập phân tách), cùng một bước hậu xử lý bằng mô phỏng luyện kim (simulated annealing) tối ưu theo tiêu chí minimax, kèm báo cáo các thí nghiệm về khả năng mở rộng và ablation."
 
 CSC_51063_EP_Homework:
   title: "Constrained DNA Storage Coding"
@@ -70,13 +70,13 @@ CSC_51063_EP_Homework:
   i18n:
     fr:
       title: "Codage contraint pour le stockage sur ADN"
-      description: "Devoir de théorie de l'information pour CSC_51063_EP (École polytechnique). Principalement consacré au stockage de bits dans des brins d'ADN qui évitent les motifs interdits et les longues répétitions d'homopolymères : un modèle de Markov d'ordre 6, son taux d'entropie et des codes de Huffman dépendant de l'état, qui traduisent des bits en ADN valide et inversement. Couvre aussi des codes d'entiers à la Elias."
+      description: "Devoir de théorie de l'information du cours CSC_51063_EP (École polytechnique). Porte surtout sur le stockage de bits dans des brins d'ADN qui évitent des motifs interdits et de longs homopolymères : un modèle de Markov d'ordre 6, son taux d'entropie, et des codes de Huffman dépendant de l'état qui convertissent des bits en ADN valide et inversement. Traite aussi des codes d'entiers de type Elias."
     zh:
-      title: "受约束的 DNA 存储编码"
-      description: "CSC_51063_EP（巴黎综合理工学院）信息论课程作业。主要研究如何将比特存储在避开禁用序列模式和长同聚物片段的 DNA 链中：一个 6 阶马尔可夫模型、其熵率，以及在比特与合法 DNA 之间相互转换的依赖状态的霍夫曼编码。还涉及 Elias 式整数编码。"
+      title: "DNA 存储的约束编码"
+      description: "CSC_51063_EP（巴黎综合理工学院）信息论课程作业。主要研究如何把比特写入 DNA 链，同时避开禁止出现的序列模体和过长的均聚物（连续相同碱基）：建立 6 阶马尔可夫模型并计算其熵率，设计依赖状态的霍夫曼编码，实现比特与合法 DNA 序列之间的双向转换。另外还涉及 Elias 类整数编码。"
     vi:
       title: "Mã hoá có ràng buộc cho lưu trữ DNA"
-      description: "Bài tập lý thuyết thông tin môn CSC_51063_EP (École Polytechnique). Chủ yếu về lưu trữ bit trong các chuỗi DNA tránh các motif bị cấm và các đoạn homopolymer dài: một mô hình Markov bậc 6, tốc độ entropy của nó, và các mã Huffman phụ thuộc trạng thái để chuyển bit thành DNA hợp lệ và ngược lại. Ngoài ra còn có các mã số nguyên kiểu Elias."
+      description: "Bài tập lý thuyết thông tin môn CSC_51063_EP (École Polytechnique). Chủ yếu về việc lưu trữ bit trong các mạch DNA sao cho tránh được các motif bị cấm và các đoạn homopolymer (lặp liên tiếp một loại nucleotide) quá dài: một mô hình Markov bậc 6, tốc độ entropy của nó, và các mã Huffman phụ thuộc trạng thái để mã hoá bit thành DNA hợp lệ rồi giải mã ngược lại. Ngoài ra còn có các mã số nguyên kiểu Elias."
 
 PNG_CollectivePerception:
   title: "Probabilistic Naming Game: Robustness Study"
@@ -86,13 +86,13 @@ PNG_CollectivePerception:
   i18n:
     fr:
       title: "Naming Game probabiliste : étude de robustesse"
-      description: "Projet du cours CSC_5DA07_TP Intelligence collective (IP Paris), dans la continuité de mon article WIVACE 2024. Teste si des essaims de robots utilisant le Naming Game probabiliste parviennent encore à une décision collective correcte dans des environnements structurés (séparé, rayé, en blocs) et lorsque certains agents perturbent délibérément le nommage. Simulation en Processing, analyse en Python et rapport."
+      description: "Projet du cours CSC_5DA07_TP Intelligence collective (IP Paris), dans la continuité de mon article WIVACE 2024. Teste si des essaims de robots utilisant le Naming Game probabiliste parviennent encore à une décision collective correcte dans des environnements structurés (coupé en deux, à rayures, en blocs) et lorsque certains agents perturbent volontairement le nommage. Simulation sous Processing, analyse en Python et rapport."
     zh:
       title: "概率命名博弈：鲁棒性研究"
-      description: "CSC_5DA07_TP 集体智能（巴黎理工学院）课程项目，是我 WIVACE 2024 论文的后续研究。测试使用概率命名博弈的机器人群体，在结构化环境（分割、条纹、块状）中以及部分智能体故意干扰命名时，是否仍能做出正确的集体决策。包含 Processing 仿真、Python 分析和报告。"
+      description: "CSC_5DA07_TP 集体智能（巴黎理工学院）课程项目，是我 WIVACE 2024 论文的后续研究。检验使用概率命名博弈的机器人集群在结构化环境（二分、条纹、块状）中，以及部分智能体故意干扰命名时，能否仍然达成正确的集体决策。包括 Processing 仿真、Python 数据分析和项目报告。"
     vi:
       title: "Naming Game xác suất: nghiên cứu độ bền vững"
-      description: "Đồ án môn CSC_5DA07_TP Trí tuệ tập thể (IP Paris), tiếp nối bài báo WIVACE 2024 của mình. Kiểm tra xem bầy robot dùng Naming Game xác suất có còn đạt được quyết định tập thể đúng trong môi trường có cấu trúc (chia đôi, sọc, khối) và khi một số tác tử cố tình phá rối việc đặt tên hay không. Mô phỏng bằng Processing, phân tích bằng Python, kèm báo cáo."
+      description: "Đồ án môn CSC_5DA07_TP Trí tuệ tập thể (IP Paris), tiếp nối bài báo WIVACE 2024 của mình. Kiểm tra xem bầy robot dùng Naming Game xác suất có còn đạt được quyết định tập thể đúng trong môi trường có cấu trúc (chia đôi, kẻ sọc, ô khối) và khi một số tác tử cố tình gây nhiễu quá trình đặt tên hay không. Mô phỏng bằng Processing, phân tích bằng Python, kèm báo cáo."
 
 mini-go-compiler:
   title: "Mini Go Compiler"
@@ -102,13 +102,13 @@ mini-go-compiler:
   i18n:
     fr:
       title: "Compilateur Mini Go"
-      description: "Projet du cours CSC_52064_EP Compilation (École polytechnique). Un compilateur écrit en OCaml, de Mini Go (un fragment de Go avec structures et pointeurs) vers l'assembleur x86-64. J'ai écrit le vérificateur de types statique et le générateur de code ; il passe l'intégralité de la suite de tests du cours."
+      description: "Projet du cours CSC_52064_EP Compilation (École polytechnique). Un compilateur écrit en OCaml, de Mini Go (un fragment de Go avec structures et pointeurs) vers l'assembleur x86-64. J'ai écrit le typeur statique et la production de code ; le compilateur passe l'intégralité de la suite de tests du cours."
     zh:
       title: "Mini Go 编译器"
-      description: "CSC_52064_EP 编译原理（巴黎综合理工学院）课程项目。一个用 OCaml 编写的编译器，将 Mini Go（Go 语言的一个子集，支持结构体和指针）编译为 x86-64 汇编。我编写了静态类型检查器和代码生成器；它通过了课程的全部测试。"
+      description: "CSC_52064_EP 编译原理（巴黎综合理工学院）课程项目。一个用 OCaml 编写的编译器，将 Mini Go（Go 语言的一个子集，支持结构体和指针）编译为 x86-64 汇编。我负责静态类型检查和代码生成部分；该编译器通过了课程的全部测试用例。"
     vi:
       title: "Trình biên dịch Mini Go"
-      description: "Đồ án môn CSC_52064_EP Biên dịch (École Polytechnique). Một trình biên dịch viết bằng OCaml, dịch Mini Go (một tập con của Go có struct và con trỏ) sang hợp ngữ x86-64. Mình viết bộ kiểm tra kiểu tĩnh và bộ sinh mã; chương trình vượt qua toàn bộ bộ test của môn học."
+      description: "Đồ án môn CSC_52064_EP Biên dịch (École Polytechnique). Một trình biên dịch viết bằng OCaml, dịch Mini Go (một tập con của Go có struct và con trỏ) sang hợp ngữ x86-64. Mình phụ trách phần kiểm tra kiểu tĩnh và sinh mã; trình biên dịch vượt qua toàn bộ bộ test của môn học."
 
 ego-car-hybrid-verification:
   title: "Ego Car: Verified Car-Following Controller"
@@ -118,10 +118,10 @@ ego-car-hybrid-verification:
   i18n:
     fr:
       title: "Ego Car : contrôleur de suivi de véhicule vérifié"
-      description: "Projet du cours CSC_52070_EP, vérification des systèmes hybrides (École polytechnique). Un automate hybride à 8 modes contrôle une voiture qui en suit une autre, avec une preuve KeYmaera X qu'elle n'entre jamais en collision et respecte toujours sa limite de vitesse."
+      description: "Projet du cours CSC_52070_EP, vérification des systèmes hybrides (École polytechnique). Un automate hybride à 8 modes contrôle une voiture qui en suit une autre ; une preuve en KeYmaera X garantit qu'elle n'entre jamais en collision et respecte toujours sa limitation de vitesse."
     zh:
       title: "Ego Car：经过验证的跟车控制器"
-      description: "CSC_52070_EP 混成系统验证（巴黎综合理工学院）课程项目。一个 8 模式的混成自动机控制一辆跟随前车行驶的汽车，并用 KeYmaera X 证明它永不碰撞、且始终不超过限速。"
+      description: "CSC_52070_EP 混成系统验证（巴黎综合理工学院）课程项目。用一个 8 模式的混成自动机控制跟随前车行驶的汽车，并用 KeYmaera X 形式化证明该车永不发生碰撞，且始终不超过限速。"
     vi:
       title: "Ego Car: bộ điều khiển bám xe đã được kiểm chứng"
       description: "Đồ án môn CSC_52070_EP, kiểm chứng hệ lai (École Polytechnique). Một ôtômat lai 8 chế độ điều khiển một chiếc xe bám theo xe phía trước, kèm chứng minh bằng KeYmaera X rằng xe không bao giờ va chạm và luôn tuân thủ giới hạn tốc độ."
@@ -134,13 +134,13 @@ closure-conversion-rocq:
   i18n:
     fr:
       title: "Conversion de fermetures vérifiée en Rocq"
-      description: "Projet du cours CSC_52071_EP Vérification de logiciels (École polytechnique). Une preuve Rocq que la conversion de fermetures préserve le comportement, d'un λ-calcul à sémantique à grands pas fondée sur les environnements vers des fonctions globales nommées, à l'aide de relations logiques indexées par les pas."
+      description: "Projet du cours CSC_52071_EP Vérification de logiciels (École polytechnique). Une preuve en Rocq que la conversion de fermetures préserve le comportement des programmes, d'un λ-calcul muni d'une sémantique à grands pas avec environnements vers des fonctions globales nommées, à l'aide de relations logiques à indexation par pas (step-indexed)."
     zh:
       title: "用 Rocq 验证的闭包转换"
-      description: "CSC_52071_EP 软件验证（巴黎综合理工学院）课程项目。用 Rocq 证明闭包转换保持程序行为：从基于环境的大步语义 λ 演算，转换为全局命名函数，证明采用步进索引的逻辑关系。"
+      description: "CSC_52071_EP 软件验证（巴黎综合理工学院）课程项目。用 Rocq 证明闭包转换保持程序行为：源语言是采用基于环境的大步语义的 λ 演算，目标是全局命名函数；证明使用了步索引（step-indexed）逻辑关系。"
     vi:
       title: "Chuyển đổi closure được kiểm chứng trong Rocq"
-      description: "Đồ án môn CSC_52071_EP Kiểm chứng phần mềm (École Polytechnique). Chứng minh bằng Rocq rằng phép chuyển đổi closure bảo toàn hành vi, từ một λ-calculus với ngữ nghĩa big-step dựa trên môi trường sang các hàm toàn cục có tên, dùng quan hệ logic đánh chỉ số theo bước (step-indexed)."
+      description: "Đồ án môn CSC_52071_EP Kiểm chứng phần mềm (École Polytechnique). Chứng minh bằng Rocq rằng phép chuyển đổi closure (closure conversion) bảo toàn hành vi chương trình, từ một λ-calculus với ngữ nghĩa big-step dựa trên môi trường sang các hàm toàn cục có tên, dùng quan hệ logic đánh chỉ số theo bước (step-indexed logical relations)."
 
 # Add more repositories here as they appear in your projects
 # example-repo:
