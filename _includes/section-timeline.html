@@ -6,78 +6,165 @@
   </a>.
 </p>
 
-<div class="timeline-wrapper">
-  <ul class="timeline">
-    {% for event in site.data.timeline %}
-      {% if event.timeline-side == 'left' %}
-        <li>
-          <div class="direction-l">
-            <div class="flag-wrapper">
-              <span class="hexagon"></span>
-              <span class="flag neumorphism-button" data-aos="zoom-in-right">
-                <a href="{{event.title-url}}" target="_blank" rel="noreferrer">
-                  <span>{{event.title}}</span>
-                </a>
-              </span>
-              <span class="time-wrapper" data-aos="zoom-in-right">
-                <span class="time neumorphism-card">{{event.date}}</span>
-              </span>
-            </div>
-            {% if event.logo %}
-              <div class="timeline-logo-right">
-                <img src="{{ '/assets/img/' | append: event.logo | prepend: site.baseurl }}" 
-                     alt="{{ event.title }} logo"
-                     onerror="this.parentElement.style.display='none'">
+{% comment %}
+  Desktop and tablets: one card per organisation, linked by a vertical rail.
+{% endcomment %}
+<ol class="timeline-rail">
+  {% for entry in site.data.timeline %}
+    {% assign logo_src = '/assets/img/' | append: entry.logo | prepend: site.baseurl %}
+    <li class="rail-item" data-aos="fade-up">
+      <div class="rail-node">
+        {% if entry.logo %}
+          <img src="{{ logo_src }}" alt="" loading="lazy">
+        {% endif %}
+      </div>
+      <div class="rail-card">
+        <div class="rail-head">
+          <h3 class="rail-org">
+            <a href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.name }}</a>
+            {%- for other in entry.also %}
+              <span class="rail-sep">·</span>
+              <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
+            {%- endfor %}
+          </h3>
+          <span class="rail-date">{{ entry.date | replace: ' - ', ' – ' }}</span>
+        </div>
+        <ul class="rail-roles">
+          {% for role in entry.roles %}
+            <li class="rail-role">
+              <div class="rail-role-line">
+                <span class="rail-role-title"><strong>{{ role.title }}</strong>{% if role.topic %} <span class="rail-sep">·</span> {{ role.topic }}{% endif %}</span>
+                {% if role.date and entry.roles.size > 1 %}
+                  <span class="rail-role-date">{{ role.date | replace: ' - ', ' – ' }}</span>
+                {% endif %}
               </div>
-            {% endif %}
-            <div class="desc neumorphism-card" data-aos="zoom-in-right">
-              {{event.subtitle}}
-              {% if event.tags %}
-                <div class="tag-wrapper">
-                  {% for tag in event.tags %}
-                    <span class="tag neumorphism-card">{{tag.tag}}</span>
+              {% if role.awards %}
+                <div class="award-badges">
+                  {% for award in role.awards %}
+                    {% assign award_name = award.name | default: award %}
+                    {% if award.url %}
+                      <a class="award-badge" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
+                    {% else %}
+                      <span class="award-badge"><span aria-hidden="true">★</span> {{ award_name }}</span>
+                    {% endif %}
                   {% endfor %}
                 </div>
               {% endif %}
-            </div>
+              {% if role.details %}
+                <p class="rail-role-details">{{ role.details }}</p>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        {% if entry.tags %}
+          <div class="tag-wrapper">
+            {% for tag in entry.tags %}
+              <span class="tag neumorphism-card">{{ tag }}</span>
+            {% endfor %}
           </div>
-        </li>
-      {% endif %}
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ol>
 
-      {% if event.timeline-side == 'right' %}
-        <li>
-          <div class="direction-r">
-            <div class="flag-wrapper">
-              <span class="hexagon"></span>
-              <span class="flag neumorphism-button" data-aos="zoom-in-left">
-                <a href="{{event.title-url}}" target="_blank" rel="noreferrer">
-                  <span>{{event.title}}</span>
-                </a>
-              </span>
-              <span class="time-wrapper" data-aos="zoom-in-left">
-                <span class="time neumorphism-card">{{event.date}}</span>
-              </span>
-            </div>
-            {% if event.logo %}
-              <div class="timeline-logo-left">
-                <img src="{{ '/assets/img/' | append: event.logo | prepend: site.baseurl }}" 
-                     alt="{{ event.title }} logo"
-                     onerror="this.parentElement.style.display='none'">
-              </div>
-            {% endif %}
-            <div class="desc neumorphism-card" data-aos="zoom-in-left">
-              {{event.subtitle}}
-              {% if event.tags %}
-                <div class="tag-wrapper">
-                  {% for tag in event.tags %}
-                    <span class="tag neumorphism-card">{{tag.tag}}</span>
-                  {% endfor %}
-                </div>
+{% comment %}
+  Phones: education on the left, experience on the right, along a shared time axis
+  with the newest month at the top. Each grid row is one month, so a card covers
+  exactly the months of its role(s). A row grows when a short role needs room for
+  its text, so very short roles take a little more height than their share.
+  Months are counted from year 0 (year * 12 + month - 1), so later means larger.
+{% endcomment %}
+{%- assign tl_now = site.time | date: '%Y' | times: 12 -%}
+{%- assign tl_month = site.time | date: '%m' | minus: 1 -%}
+{%- assign tl_now = tl_now | plus: tl_month -%}
+{%- assign tl_top = 0 -%}
+{%- assign tl_bottom = tl_now -%}
+{%- for entry in site.data.timeline -%}
+  {%- for role in entry.roles -%}
+    {%- if role.from -%}
+      {%- assign tl_parts = role.from | split: '-' -%}
+      {%- assign tl_m = tl_parts[1] | default: 1 -%}
+      {%- assign tl_from = tl_parts[0] | times: 12 | plus: tl_m | minus: 1 -%}
+      {%- if role.to and role.to != 'present' -%}
+        {%- assign tl_parts = role.to | split: '-' -%}
+        {%- assign tl_m = tl_parts[1] | default: 12 -%}
+        {%- assign tl_to = tl_parts[0] | times: 12 | plus: tl_m | minus: 1 -%}
+      {%- else -%}
+        {%- assign tl_to = tl_now -%}
+      {%- endif -%}
+      {%- if tl_to > tl_top -%}{%- assign tl_top = tl_to -%}{%- endif -%}
+      {%- if tl_from < tl_bottom -%}{%- assign tl_bottom = tl_from -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign tl_top_year = tl_top | divided_by: 12 -%}
+{%- assign tl_bottom_year = tl_bottom | divided_by: 12 -%}
+{%- assign tl_lanes = 'education,experience' | split: ',' -%}
+
+<div class="timeline-lanes">
+  <div class="lanes-head">
+    <span class="lanes-label lanes-label-education">Education</span>
+    <span></span>
+    <span class="lanes-label lanes-label-experience">Experience</span>
+  </div>
+  <div class="lanes-grid">
+    {%- comment %} One label per year, centred in that year's band of month rows {% endcomment %}
+    {%- for year in (tl_bottom_year..tl_top_year) reversed %}
+      {%- assign band_top = year | times: 12 | plus: 11 -%}
+      {%- if band_top > tl_top -%}{%- assign band_top = tl_top -%}{%- endif -%}
+      {%- assign band_bottom = year | times: 12 -%}
+      {%- if band_bottom < tl_bottom -%}{%- assign band_bottom = tl_bottom -%}{%- endif %}
+      <div class="lanes-year" style="grid-row: {{ tl_top | minus: band_top | plus: 1 }} / {{ tl_top | minus: band_bottom | plus: 2 }}"><span>{{ year }}</span></div>
+    {%- endfor %}
+
+    {%- for entry in site.data.timeline -%}
+      {%- assign logo_src = '/assets/img/' | append: entry.logo | prepend: site.baseurl -%}
+      {%- for lane_type in tl_lanes -%}
+        {%- assign lane_roles = entry.roles | where: 'type', lane_type -%}
+        {%- comment %} Roles with the same months share one card {% endcomment -%}
+        {%- assign lane_groups = lane_roles | group_by_exp: 'r', "r.from | append: '|' | append: r.to" -%}
+        {%- for group in lane_groups -%}
+          {%- assign first_role = group.items.first -%}
+          {%- unless first_role.from -%}{%- continue -%}{%- endunless -%}
+          {%- assign tl_parts = first_role.from | split: '-' -%}
+          {%- assign tl_m = tl_parts[1] | default: 1 -%}
+          {%- assign tl_from = tl_parts[0] | times: 12 | plus: tl_m | minus: 1 -%}
+          {%- if first_role.to and first_role.to != 'present' -%}
+            {%- assign tl_parts = first_role.to | split: '-' -%}
+            {%- assign tl_m = tl_parts[1] | default: 12 -%}
+            {%- assign tl_to = tl_parts[0] | times: 12 | plus: tl_m | minus: 1 -%}
+          {%- else -%}
+            {%- assign tl_to = tl_now -%}
+          {%- endif %}
+          <div class="lane-card lane-{{ lane_type }}" style="grid-row: {{ tl_top | minus: tl_to | plus: 1 }} / {{ tl_top | minus: tl_from | plus: 2 }}" data-aos="fade-up">
+            <div class="lane-org">
+              {% if entry.logo %}
+                <img src="{{ logo_src }}" alt="" loading="lazy">
               {% endif %}
+              <a href="{{ entry.url }}" target="_blank" rel="noreferrer">{{ entry.short | default: entry.name }}</a>
+              {%- for other in entry.also %}
+                <span class="lane-sep">·</span>
+                <a href="{{ other.url }}" target="_blank" rel="noreferrer">{{ other.name }}</a>
+              {%- endfor %}
             </div>
+            {% for role in group.items %}
+              <span class="lane-role">{{ role.short | default: role.title }}</span>
+              {% for award in role.awards %}
+                {% assign award_name = award.name | default: award %}
+                {% if award.url %}
+                  <a class="lane-award" href="{{ award.url }}" target="_blank" rel="noreferrer"><span aria-hidden="true">★</span> {{ award_name }}</a>
+                {% else %}
+                  <span class="lane-award"><span aria-hidden="true">★</span> {{ award_name }}</span>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+            {% comment %} Keep "Apr 2026" together so a narrow card wraps after the dash {% endcomment %}
+            {% assign lane_date = first_role.date | default: entry.date %}
+            <span class="lane-date">{{ lane_date | replace: ' - ', '|' | replace: ' ', '&nbsp;' | replace: '|', ' – ' }}</span>
           </div>
-        </li>
-      {% endif %}
-    {% endfor %}
-  </ul>
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor %}
+  </div>
 </div>

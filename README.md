@@ -1,7 +1,9 @@
 # Dat's Personal Glassmorphism Website <!-- omit in toc -->
 
-> Adapted from Neumorphism designed Jekyll theme for *this* personal websites. I was able to learn and acquire intuitions for web design, UX and UI considerations while imparting my own self-expressions and preferences.
+> Adapted from Neumorphism designed Jekyll theme for *this* personal website. I was able to learn and acquire intuitions for web design, UX and UI considerations while imparting my own self-expressions and preferences.
 > 
+
+**Live site:** [dabo111.github.io](https://dabo111.github.io)
 
 [![License](https://badgen.net/github/license/longpdo/neumorphism)](LICENSE)
 <a href="https://jekyll-themes.com">

@@ -8,7 +8,7 @@
 
   <title>{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
-  <meta name="keywords" content="portfolio, Dat Nguyen Tien Hoang, computer science, research, blog, skills, timeline, open source">
+  <meta name="keywords" content="portfolio, Dat Nguyen Tien Hoang, computer science, research, formal verification, model checking, multi-agent systems, stochastic games, swarm intelligence, École Polytechnique, MPRI, blog, skills, timeline, open source">
   <meta name="author" content="Dat Nguyen Tien Hoang">
   <meta name="robots" content="index, follow">
   
@@ -44,7 +44,14 @@
         "https://scholar.google.com/citations?user=wfUWPwIAAAAJ",
         "https://orcid.org/0009-0006-1159-6382"
       ],
-      "jobTitle": "Computer Science / Data AI student",
+      "jobTitle": "M2 MPRI student, PhD Track in Data & AI",
+      "affiliation": [
+        { "@type": "CollegeOrUniversity", "name": "École Polytechnique", "url": "https://www.polytechnique.edu/en" },
+        { "@type": "CollegeOrUniversity", "name": "Institut Polytechnique de Paris", "url": "https://www.ip-paris.fr/en" }
+      ],
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vrije Universiteit Amsterdam", "url": "https://vu.nl/" },
+      "award": [{% for award in site.data.awards %}{{ award.name | append: ', ' | append: award.issuer | append: ', ' | append: award.year | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+      "knowsAbout": ["Formal verification", "Model checking", "Multi-agent systems", "Stochastic games", "Runtime verification", "Swarm intelligence", "Combinatorics"],
       "description": "{{ site.description }}"
     }
     </script>

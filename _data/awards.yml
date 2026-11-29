@@ -1,0 +1,30 @@
+# Honours and awards, shown as cards at the end of the About section, newest first.
+# To also show an award as a badge in Education & Experience, add it to the
+# matching role's awards list in timeline.yml.
+#
+# > name: Name of the award
+# > url: Page about the award, e.g. an announcement of the winners (optional)
+# > link_text: The part of the name that links to url (optional, defaults to the whole name)
+# > issuer: Who gave it
+# > issuer_url: Link for the issuer (optional)
+# > year: Year received
+# > icon: An emoji shown on the card (optional, defaults to 🏆)
+# > description: One sentence on what it was for (optional)
+
+- name: Prix de l'AX
+  # École Polytechnique's 2026 Research Internship Awards page, which names the winner
+  url: https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony
+  issuer: École Polytechnique Alumni Association (AX)
+  issuer_url: https://ax.polytechnique.org/en/
+  year: 2026
+  icon: "🏆"
+  description: For my research internship at Télécom Paris on the formal verification of multi-agent systems, graded 20/20.
+
+- name: Cum Laude and Honours Programme
+  link_text: Honours Programme
+  url: https://vu.nl/en/education/more-about/honours-programme-faculty-of-science
+  issuer: Vrije Universiteit Amsterdam
+  issuer_url: https://vu.nl/en
+  year: 2024
+  icon: "🎓"
+  description: B.Sc. Artificial Intelligence, with a bachelor's thesis graded 9.5/10 and published at WIVACE 2024.

@@ -2,6 +2,7 @@ let pageLoaded = false;
 let animationComplete = false;
 let isStuckLoading = false;
 let stuckAnimationInterval = null;
+let preloaderFading = false;
 
 // Wait for DOM to be ready before starting animation
 function initializePreloader() {
@@ -193,10 +194,20 @@ function startGraphAnimation() {
 }
 
 function fadeOutPreloader(element, duration) {
-  opacity = 1;
+  // The load event and the (possibly duplicated) graph animations can each call
+  // this. Only the first call fades out; later ones (or a removed element) are
+  // ignored, so no stray interval keeps calling .remove() on a missing node.
+  if (preloaderFading || !element) {
+    return;
+  }
+  preloaderFading = true;
 
-  interval = setInterval(function() {
+  let opacity = 1;
+
+  const interval = setInterval(function() {
     if (opacity <= 0) {
+      clearInterval(interval);
+
       element.style.zIndex = 0;
       element.style.opacity = 0;
       element.style.filter = 'alpha(opacity = 0)';
@@ -205,9 +216,7 @@ function fadeOutPreloader(element, duration) {
       document.documentElement.style.overflowY = 'auto';
 
       // Remove preloader div
-      document.getElementById('preloader').remove();
-
-      clearInterval(interval);
+      element.remove();
     } else {
       opacity -= 0.1;
       element.style.opacity = opacity;
@@ -284,20 +293,27 @@ function randomizeOrder() {
 
 /* Floating Navigation */
 
+// Section picked in the nav. It stays highlighted until the visitor scrolls
+// themselves, even when the page is too short to bring it to the top (Blogs).
+let navClickTarget = null;
+
 function initFloatingNav() {
   // Smooth scrolling for navigation links and logo
   const allNavLinks = document.querySelectorAll('.nav-link, .logo-link');
-  
+
   allNavLinks.forEach(link => {
     link.addEventListener('click', function(e) {
       e.preventDefault();
-      
+
       const targetId = this.getAttribute('href').substring(1);
       const targetSection = document.getElementById(targetId);
-      
+
       if (targetSection) {
         const offsetTop = targetSection.offsetTop - 100; // Account for fixed nav
-        
+
+        navClickTarget = targetId;
+        setActiveNavLink(targetId);
+
         window.scrollTo({
           top: offsetTop,
           behavior: 'smooth'
@@ -305,7 +321,14 @@ function initFloatingNav() {
       }
     });
   });
-  
+
+  // Scrolling by hand hands the highlight back to the scroll position
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(eventType => {
+    window.addEventListener(eventType, () => {
+      navClickTarget = null;
+    }, { passive: true });
+  });
+
   // Initialize navigation arrows
   initNavArrows();
   
@@ -370,8 +393,19 @@ function initNavArrows() {
   setTimeout(updateArrowVisibility, 100);
 }
 
+function setActiveNavLink(sectionId) {
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#' + sectionId);
+  });
+}
+
 function updateActiveNavLink() {
-  const sections = ['landing', 'about', 'timeline', 'research', 'skills', 'opensource', 'blogs', 'contact'];
+  if (navClickTarget) {
+    setActiveNavLink(navClickTarget);
+    return;
+  }
+
+  const sections =['landing', 'about', 'timeline', 'research', 'skills', 'opensource', 'blogs', 'contact'];
   const scrollPos = window.scrollY + 150;
   const windowHeight = window.innerHeight;
   const documentHeight = document.documentElement.scrollHeight;
@@ -397,13 +431,7 @@ function updateActiveNavLink() {
     });
   }
   
-  // Update active nav link
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === '#' + currentSection) {
-      link.classList.add('active');
-    }
-  });
+  setActiveNavLink(currentSection);
 }
 
 /* Research Year Filtering */
@@ -443,11 +471,16 @@ function initResearchFiltering() {
     });
   });
   
-  // Set default to latest year instead of "all"
-  const yearButtons = Array.from(filterButtons).filter(btn => btn.getAttribute('data-year') !== 'all');
-  const latestYear = Math.max(...yearButtons.map(btn => parseInt(btn.getAttribute('data-year')) || 0));
-  
-  const defaultButton = document.querySelector('.research-filters [data-year="' + latestYear + '"]');
+  // Default year comes from research_default_year in _config.yml ("all" or a year);
+  // fall back to the latest year when it is not set
+  const filtersContainer = document.querySelector('.research-filters');
+  let defaultYear = filtersContainer && filtersContainer.getAttribute('data-default-year');
+  if (!defaultYear) {
+    const yearButtons = Array.from(filterButtons).filter(btn => btn.getAttribute('data-year') !== 'all');
+    defaultYear = Math.max(...yearButtons.map(btn => parseInt(btn.getAttribute('data-year')) || 0));
+  }
+
+  const defaultButton = document.querySelector('.research-filters [data-year="' + defaultYear + '"]');
   
   if (defaultButton) {
     defaultButton.click();
@@ -461,16 +494,16 @@ function toggleDescription(button) {
   const preview = wrapper.querySelector('.desc-preview');
   const full = wrapper.querySelector('.desc-full');
   
+  // Each part has its own button ("See more" in the preview, "See less" in the
+  // full text), so the labels never need to change.
   if (full.style.display === 'none') {
     // Show full description
     preview.style.display = 'none';
     full.style.display = 'inline';
-    button.textContent = 'See less';
   } else {
     // Show preview
     preview.style.display = 'inline';
     full.style.display = 'none';
-    button.textContent = 'See more';
   }
 }
 

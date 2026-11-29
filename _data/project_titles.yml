@@ -15,6 +15,41 @@ dabo111.github.io:
   image: "/assets/img/projects/personal_web.png"
   category: "Others"
 
+MCTF:
+  title: "Multi-Agent Capture-the-Flag"
+  description: "Course project for APM_5DA01_TP (multi-agent systems). Extends the course's 2v2 Capture-the-Flag environment, a C reimplementation of PyQuaticus on PufferLib, to full 3v3 rules, then trains both teams with MAPPO (a centralised critic on a global state) and shaped rewards."
+  category: "Reinforcement Learning"
+
+k-plane-drawing:
+  title: "k-Plane Graph Drawing Solver"
+  description: "Straight-line graph drawings that minimise the maximum number of crossings per edge (k-planarity). Two approximation algorithms with proven guarantees (Fiedler-ordered circular layout, recursive separator drawing) plus a minimax-aware simulated annealing post-processor, with a report covering scaling and ablation experiments."
+  category: "Algorithms"
+
+CSC_51063_EP_Homework:
+  title: "Constrained DNA Storage Coding"
+  description: "Information theory homework for CSC_51063_EP (École Polytechnique). Mostly about storing bits in DNA strands that avoid forbidden motifs and long homopolymer runs: an order-6 Markov model, its entropy rate, and state-dependent Huffman codes that map bits to valid DNA and back. Also covers Elias-style integer codes."
+  category: "Information Theory"
+
+PNG_CollectivePerception:
+  title: "Probabilistic Naming Game: Robustness Study"
+  description: "Course project for Collective Intelligence (IP Paris), following up my WIVACE 2024 paper. Tests whether robot swarms using the Probabilistic Naming Game still reach a correct collective decision in structured environments (split, striped, blocks) and when some agents deliberately disrupt the naming. Processing simulation with Python analysis and a report."
+  category: "Swarm Intelligence"
+
+mini-go-compiler:
+  title: "Mini Go Compiler"
+  description: "Course project for CSC_52064_EP Compilation (École Polytechnique). An OCaml compiler from Mini Go, a fragment of Go with structs and pointers, to x86-64 assembly. I wrote the static type checker and the code generator; it passes the course's full test suite."
+  category: "Compilers"
+
+ego-car-hybrid-verification:
+  title: "Ego Car: Verified Car-Following Controller"
+  description: "Course project for CSC_52070_EP, hybrid systems verification (École Polytechnique). An 8-mode hybrid automaton controls a car following another one, with a KeYmaera X proof that it never collides and always stays within its speed limit."
+  category: "Formal Verification"
+
+closure-conversion-rocq:
+  title: "Verified Closure Conversion in Rocq"
+  description: "Course project for CSC_52071_EP Software Verification (École Polytechnique). A Rocq proof that closure conversion preserves behaviour, from a λ-calculus with environment-based big-step semantics to global named functions, using step-indexed logical relations."
+  category: "Formal Verification"
+
 # Add more repositories here as they appear in your projects
 # example-repo:
 #   title: "Your Custom Project Title"

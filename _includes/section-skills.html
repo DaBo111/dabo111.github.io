@@ -15,8 +15,11 @@
         <span class="skill-name">{{language.name}}</span>
         <div class="skill-dots">
           {% for i in (1..5) %}
+            {% assign half_step = i | minus: 0.5 %}
             {% if i <= language.weight %}
               <span class="dot filled">●</span>
+            {% elsif half_step <= language.weight %}
+              <span class="dot half">●</span>
             {% else %}
               <span class="dot empty">○</span>
             {% endif %}
@@ -31,8 +34,11 @@
         <span class="skill-name">{{language.name}}</span>
         <div class="skill-dots">
           {% for i in (1..5) %}
+            {% assign half_step = i | minus: 0.5 %}
             {% if i <= language.weight %}
               <span class="dot filled">●</span>
+            {% elsif half_step <= language.weight %}
+              <span class="dot half">●</span>
             {% else %}
               <span class="dot empty">○</span>
             {% endif %}
@@ -47,8 +53,11 @@
         <span class="skill-name">{{tool.name}}</span>
         <div class="skill-dots">
           {% for i in (1..5) %}
+            {% assign half_step = i | minus: 0.5 %}
             {% if i <= tool.weight %}
               <span class="dot filled">●</span>
+            {% elsif half_step <= tool.weight %}
+              <span class="dot half">●</span>
             {% else %}
               <span class="dot empty">○</span>
             {% endif %}

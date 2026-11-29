@@ -1,7 +1,9 @@
 # > name: Name of your research project/publication
 # > descr: Description of your research
-# > demo: Link to your project/paper (optional)
-# > type: Type of publication - "preprint", "conference", or "journal"
+# > demo: Link to your project/paper (optional) - shown as "Paper"
+# > doi: DOI without the https://doi.org/ prefix (optional) - shown as "DOI"
+# > appendix: Link to supplementary material (optional) - shown as "Appendix"
+# > type: Type of publication - "preprint", "conference", "journal" or "under_review"
 # > year: Publication year (YYYY format)
 # > month: Publication month (MM format, optional - for more precise sorting)
 # > venue: Conference/Journal name (optional)
@@ -9,18 +11,36 @@
 # > tags: List of research areas/technologies
 #
 
+- name: "Model Checking of Multi-Agent Systems and Stochastic Games (2 papers)"
+  descr: "Two papers on model checking of multi-agent systems and stochastic games, under double-blind review at AAAI-27. Titles and preprints will follow after the review."
+  type: "under_review"
+  year: 2026
+  venue: "AAAI-27"
+  tags:
+    - tag: Model Checking
+    - tag: Multi-Agent Systems
+    - tag: Stochastic Games
+
+- name: "Runtime Verification of Multi-Agent Systems"
+  descr: "One paper on runtime verification of multi-agent systems, under double-blind review at AAMAS 2027. Title and preprint will follow after the review."
+  type: "under_review"
+  year: 2026
+  venue: "AAMAS 2027"
+  tags:
+    - tag: Runtime Verification
+    - tag: Multi-Agent Systems
+
 - name: "Emergent Naming System in an Unknown Dynamic Environment: A Collective Perception Scenario"
   descr: "Best-of-n problems have been rigorously studied in the context of swarm intelligence. However, most solutions to this problem rely on a series of assumptions such as prior knowledge about the number or features of available options. In this study, we investigate a collective perception task with no prior knowledge about option features, in a dynamic environment. The added constraint renders previous approaches impractical, as robots are no longer able to use option features to identify them when communicating. To resolve this problem, we propose a novel probabilistic Naming Game routine that allows agents to converge on words that uniquely identify such features. We also propose a new quality estimation method that is compatible with the proposed Naming Game routine and easier to optimise. We compare the proposed approach with two baselines: decision convergence without communication, and decision convergence with pre-existing identifiers. We perform scalability tests for larger swarm sizes in larger environments. Our findings indicate that swarms utilising the probabilistic Naming Game to interpret neighbours’ communication signals for the purpose of quality estimation generally performed better than swarms that do not communicate and that this behaviour is relatively scalable. We also found that swarms using communication suffer from social inertia, that impacts the probabilistic Naming Game swarms less than swarms with prior environmental information."
   demo: https://rdcu.be/exong
+  doi: "10.1007/978-3-031-93631-9_9"
+  appendix: https://github.com/DaBo111/Wivace2024-EmergentNaming
   type: "conference"
-  year: 2024
-  month: 09
-  venue: "WIVACE 2024"
+  year: 2025
+  month: 7
+  venue: "WIVACE 2024 · CCIS vol. 2532, Springer"
   authors: ["Dat Nguyen Tien Hoang", "Nicolas Cambier"]
   tags:
     - tag: Swarm Intelligence
     - tag: Collective Perception
     - tag: Naming Game
-
-
-

@@ -4,7 +4,7 @@
 # title: This will be displayed as the website's name in your browser tab.
 title: Dat Nguyen Tien Hoang
 # description: This will be meta HTML tag content. This can be ignored.
-description: "Computer Science / Data AI student specializing in multi-agent systems, formal methods, and autonomous swarms. Portfolio showcasing research, skills, projects and blogs."
+description: "M2 MPRI student at École Polytechnique and PhD Track student in Data & AI at Institut Polytechnique de Paris, working on formal verification of multi-agent systems."
 # baseurl: The subpath of your site
 # > set this to "", if you renamed the repository to <user>.github.io
 baseurl: ""
@@ -46,7 +46,7 @@ show_aboutme_card: true
 # about_me_title: The will be displayed as the title in the About Me section
 about_me_title: About Me
 # about_me_description: This will be displayed under the title.
-about_me_description: Hi there! Name's Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/, good luck pronouning that 😜). Just a nerd interested in autonomous, self-organized artificial swarms and decentralized multi-agent systems. Currently, I am doing a MSc in theoretical Computer Science research, specifically focusing on model checking and other formal methods for multi-agent systems.<br><br>Mathematics, physics and all things space-related also pique my interest. I also fancy playing the guitar and singing, though one would not want to be part of the audience for the sake of their auditory faculty...<br><br>I will update any future projects that I (will, hopefully) undertake on this website; also gonna post some (unhinged?) takes on various topics in the <a href="#blogs" class="highlight-link">Blog section</a> ¯\_(ツ)_/¯.
+about_me_description: Hi there! Name's Dat Nguyen Tien Hoang (Dat, /ɗaâˀt/, good luck pronouncing that 😜). Just a nerd interested in autonomous, self-organized artificial swarms and decentralized multi-agent systems. Currently, I am an M2 student in the MPRI master's programme in theoretical Computer Science at École Polytechnique, on the PhD Track in Data & AI at Institut Polytechnique de Paris. My research focuses on the formal verification of multi-agent systems (model checking; temporal, strategic and stochastic logics; stochastic games). My 2026 research internship on exactly that, at Télécom Paris with a research visit to the University of Aberdeen, was awarded the <a href="https://www.polytechnique.edu/en/news/2026-research-internship-awards-ceremony" class="highlight-link" target="_blank" rel="noreferrer">Prix de l'AX</a>.<br><br>Mathematics, physics and all things space-related also pique my interest. I also fancy playing the guitar and singing, though one would not want to be part of the audience for the sake of their auditory faculty...<br><br>I will update any future projects that I (will, hopefully) undertake on this website; also gonna post some (unhinged?) takes on various topics in the <a href="#blogs" class="highlight-link">Blog section</a> ¯\_(ツ)_/¯.
 # about_me_photo: Path to your JPG photo (relative to assets/img/) - leave empty to disable
 # > e.g. "profile.jpg" will look for assets/img/profile.jpg
 # > recommended: JPG format, 300x300px or larger, square aspect ratio works best

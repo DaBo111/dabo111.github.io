@@ -103,7 +103,16 @@ $primary-color: #2563eb;
       visibility: visible;
       transform: scale(1);
     }
-    
+
+    // A hidden arrow takes no room, so the links get the whole width
+    &:not(.show) {
+      border-width: 0;
+      min-width: 0;
+      overflow: hidden;
+      padding: 0;
+      width: 0;
+    }
+
     svg {
       transition: transform 0.2s ease;
     }
@@ -469,20 +478,10 @@ $primary-color: #2563eb;
   }
 }
 
-/* Simple timeline logo mobile positioning */
-@media only screen and (max-width: 767.5px) {
-  .timeline-logo-left,
-  .timeline-logo-right {
-    position: static !important;
-    display: block !important;
-    margin: 0.5rem auto !important;
-    text-align: center !important;
-  }
-  
-  .timeline-logo-left img,
-  .timeline-logo-right img {
-    width: 30px !important;
-    height: 30px !important;
+/* On phones the vertical name tab would cover the content; the name is on the landing page anyway */
+@media only screen and (max-width: 767.98px) {
+  .top-left-logo {
+    display: none;
   }
 }
 
@@ -586,6 +585,7 @@ $primary-color: #2563eb;
 
 .bug-form-container {
   width: 100%;
+  box-sizing: border-box; // Padding and scrollbar stay inside the modal
   flex: 1; // Take remaining space after header
   background: white;
   border-radius: 0 0 16px 16px;
@@ -1209,7 +1209,9 @@ a {
 
   .skills-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    // min() keeps a column from outgrowing narrow phones; this rule comes after
+    // the phone media query, so it also applies there
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 1.5rem;
     margin-top: 2rem;
     max-width: 1000px;
@@ -1266,6 +1268,14 @@ a {
     &.empty {
       color: rgba(255, 255, 255, 0.2);
       opacity: 0.5;
+    }
+
+    // Half a point (e.g. weight 0.5): left half filled
+    &.half {
+      background: linear-gradient(90deg, $primary-color 50%, rgba(255, 255, 255, 0.1) 50%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
   }
 
@@ -1333,208 +1343,537 @@ input[type="radio"]:checked + .filter-button {
   @include filter-out;
 }
 
-/* Timeline Section */
+/* Honours & Awards */
 
-.timeline-wrapper {
-  .timeline {
-    list-style-type: none;
-    padding: 0;
-    position: relative;
-  }
+// Gold marks awards everywhere: the cards at the end of About, the badges on
+// timeline cards, and the award lines on phone timeline cards.
+$award-color: #fbbf24;
 
-  .timeline:before {
-    background: linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(30, 58, 138, 0.6) 8%,
-      rgba(30, 58, 138, 0.6) 92%,
-      rgba(255, 255, 255, 0.1) 100%
-    );
-    content: " ";
-    height: 100%;
-    left: 50%;
-    margin-left: -0.0675rem;
-    position: absolute;
-    width: 0.125rem;
-    z-index: -1;
-    border-radius: 2px;
-    box-shadow: 0 0 8px rgba(30, 58, 138, 0.3);
-  }
+.awards {
+  clear: both;
+  margin: 2rem 0 0.5rem;
+}
 
-  .timeline li {
-    padding: 1rem 0;
-    position: relative;
-  }
+.awards-title {
+  align-items: center;
+  color: $award-color;
+  display: flex;
+  font-size: 1.15rem;
+  gap: 0.75rem;
+  letter-spacing: 0.02em;
+  margin: 0 0 1rem;
 
-  .hexagon {
-    background: $primary-color;
-    height: 0.5rem;
-    left: 0;
-    margin-left: auto;
-    margin-right: auto;
-    position: absolute;
-    right: 0;
-    top: -0.8rem;
-    width: 1rem;
-  }
-
-  .hexagon:before,
-  .hexagon:after {
-    border-left: 2rem solid transparent;
-    border-right: 2rem solid transparent;
-    border-left-width: 0.5rem;
-    border-right-width: 0.5rem;
+  // Hairlines on both sides of the heading
+  &::before,
+  &::after {
+    background: rgba($award-color, 0.3);
     content: "";
-    left: 0;
-    position: absolute;
+    flex: 1;
+    height: 1px;
   }
+}
 
-  .hexagon:before {
-    border-bottom: 0.25rem solid $primary-color;
-    top: -0.25rem;
+.awards-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.award-card {
+  align-items: flex-start;
+  background: rgba($award-color, 0.06);
+  border: 1px solid rgba($award-color, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    border-color: rgba($award-color, 0.6);
+    box-shadow: 0 8px 24px rgba($award-color, 0.12);
+    transform: translateY(-2px);
   }
+}
 
-  .hexagon:after {
-    border-top: 0.25rem solid $primary-color;
-    bottom: -0.25rem;
-  }
+.award-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
 
-  .flag-wrapper {
-    position: relative;
-    text-align: center;
-  }
+.award-body {
+  flex: 1;
+  min-width: 0;
+}
 
-  .flag {
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    font-weight: $font-weight-strong;
-    padding: 16px 20px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.award-head {
+  align-items: baseline;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.award-name {
+  color: $text-color;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+
+  a {
+    color: inherit;
+    text-decoration-color: rgba($award-color, 0.6);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
 
     &:hover {
-      background: rgba(255, 255, 255, 0.08);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      color: $award-color;
+      text-decoration-color: $award-color;
+    }
+  }
+}
+
+.award-year {
+  color: $award-color;
+  font-family: $font-family-numbers;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.award-issuer {
+  color: rgba($text-color, 0.75);
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+
+  a {
+    color: inherit;
+    text-decoration-color: rgba($text-color, 0.35);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.2em;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $award-color;
+      text-decoration-color: $award-color;
+    }
+  }
+}
+
+.award-desc {
+  color: rgba($text-color, 0.65);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0.4rem 0 0;
+}
+
+.award-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0.15rem;
+}
+
+.award-badge {
+  background: rgba($award-color, 0.12);
+  border: 1px solid rgba($award-color, 0.45);
+  border-radius: 999px;
+  color: $award-color;
+  font-size: 0.8rem;
+  font-weight: $font-weight-strong;
+  padding: 0.15rem 0.65rem;
+}
+
+// A badge with a page behind it gets an arrow and a hover state
+a.award-badge {
+  transition: background 0.2s ease, border-color 0.2s ease;
+
+  &::after {
+    content: "↗";
+    font-size: 0.85em;
+    margin-left: 0.3em;
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background: rgba($award-color, 0.22);
+    border-color: $award-color;
+    color: $award-color;
+  }
+}
+
+/* Timeline Section */
+
+// Desktop and tablets: one card per organisation, linked by a vertical rail.
+// Phones: two lanes (education | experience) along a shared axis of start years,
+// in the media query at the end of this section.
+
+.timeline-rail {
+  list-style: none;
+  margin: 2rem auto 0;
+  max-width: 52rem;
+  padding: 0;
+}
+
+.rail-item {
+  padding-left: 4.25rem;
+  position: relative;
+
+  & + .rail-item {
+    margin-top: 1.25rem;
+  }
+
+  // Connector from this logo down to the next one
+  &:not(:last-child)::before {
+    background: rgba($primary-color, 0.45);
+    bottom: -1.6rem;
+    content: "";
+    left: 1.5rem;
+    margin-left: -1px;
+    position: absolute;
+    top: 3.35rem;
+    width: 2px;
+  }
+}
+
+.rail-node {
+  align-items: center;
+  background: #fff;
+  border: 2px solid rgba($primary-color, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba($primary-color, 0.12), 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  display: flex;
+  height: 3rem;
+  justify-content: center;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 0.35rem;
+  width: 3rem;
+
+  img {
+    height: 72%;
+    object-fit: contain;
+    width: 72%;
+  }
+}
+
+.rail-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  padding: 1.1rem 1.4rem 1.2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba($primary-color, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .tag-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .tag {
+    font-size: 0.8rem;
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+.rail-head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: space-between;
+}
+
+.rail-org {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  margin: 0;
+
+  a {
+    color: $text-color;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+// The separators have real spaces around them, so lines can wrap there
+.rail-sep,
+.lane-sep {
+  color: rgba($text-color, 0.4);
+  font-weight: normal;
+  margin: 0 0.15em;
+}
+
+.rail-date,
+.rail-role-date {
+  color: rgba($text-color, 0.65);
+  font-family: $font-family-numbers;
+  white-space: nowrap;
+}
+
+.rail-date {
+  font-size: 0.95rem;
+}
+
+.rail-roles {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.rail-role + .rail-role {
+  margin-top: 0.45rem;
+}
+
+.rail-role-line {
+  align-items: baseline;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.rail-role-title {
+  color: rgba($text-color, 0.8);
+  line-height: 1.5;
+
+  strong {
+    color: $text-color;
+    font-weight: $font-weight-strong;
+  }
+}
+
+.rail-role-date {
+  font-size: 0.85rem;
+}
+
+.rail-role-details {
+  color: rgba($text-color, 0.65);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0.15rem 0 0;
+}
+
+.timeline-lanes {
+  display: none;
+}
+
+@media only screen and (max-width: 767.98px) {
+  #timeline.card {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .timeline-rail {
+    display: none;
+  }
+
+  .timeline-lanes {
+    display: block;
+    margin-top: 1.5rem;
+  }
+
+  .lanes-head,
+  .lanes-grid {
+    column-gap: 0.35rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.6rem minmax(0, 1fr);
+  }
+
+  .lanes-head {
+    align-items: end;
+    margin-bottom: 0.9rem;
+  }
+
+  .lanes-label {
+    background: rgba($primary-color, 0.15);
+    border-radius: 6px;
+    color: $primary-color;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .lanes-label-education {
+    justify-self: end;
+  }
+
+  .lanes-label-experience {
+    justify-self: start;
+  }
+
+  // One row per month, newest at the top (see section-timeline.html). A row
+  // only grows past the minimum when a card needs room for its text.
+  .lanes-grid {
+    grid-auto-rows: minmax(0.45rem, auto);
+    position: relative;
+
+    // The time axis, fading out below the oldest month
+    &::before {
+      background: linear-gradient(
+        to bottom,
+        rgba($primary-color, 0.45) calc(100% - 2rem),
+        rgba($primary-color, 0) 100%
+      );
+      bottom: 0;
+      content: "";
+      left: 50%;
+      margin-left: -1px;
+      position: absolute;
+      top: 0;
+      width: 2px;
+    }
+  }
+
+  // A year's band of rows: label in the middle, tick where the year ends
+  .lanes-year {
+    align-items: center;
+    display: flex;
+    grid-column: 2;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      background: rgba($primary-color, 0.7);
+      content: "";
+      height: 2px;
+      left: 50%;
+      margin-left: -0.45rem;
+      position: absolute;
+      top: -1px;
+      width: 0.9rem;
     }
 
     span {
-      position: relative;
-      transition: 0.4s;
-    }
-
-    span:after {
-      content: "\226B";
-      color: $primary-color;
-      position: absolute;
-      opacity: 0;
-      right: -1rem;
-      transition: 0.4s;
-    }
-
-    &:hover span {
-      letter-spacing: 0.05rem;
-      padding-right: 1.25rem;
-    }
-
-    &:hover span:after {
-      opacity: 1;
-      right: 0;
+      background: #262626;
+      border: 1px solid rgba($primary-color, 0.55);
+      border-radius: 999px;
+      display: inline-block;
+      font-family: $font-family-numbers;
+      font-size: 0.78rem;
+      line-height: 1;
+      padding: 0.3rem 0.45rem 0.2rem;
     }
   }
 
-  .timeline-logo-right {
-    position: absolute;
-    top: 0;
-    left: calc(50% + 1rem);
-    z-index: 10;
-    
+  // Each card stretches over its months; the margin keeps back-to-back roles apart
+  .lane-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin: 0.15rem 0;
+    min-width: 0;
+    padding: 0.55rem 0.6rem;
+  }
+
+  .lane-card.lane-education {
+    grid-column: 1;
+  }
+
+  .lane-card.lane-experience {
+    grid-column: 3;
+  }
+
+  .lane-org,
+  .lane-role {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  .lane-org {
+    display: flow-root;
+    font-size: 0.88rem;
+    font-weight: $font-weight-strong;
+    line-height: 1.3;
+
+    // The logo sits on the side facing the axis; the name wraps under it
     img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
+      background: #fff;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 6px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: all 0.3s ease;
-      
-      // Hide broken images gracefully
-      &[src=""], &:not([src]) {
-        display: none;
-      }
+      box-sizing: border-box;
+      float: left;
+      height: 1.3rem;
+      margin: 0 0.35rem 0.1rem 0;
+      object-fit: contain;
+      padding: 2px;
+      width: 1.3rem;
     }
-    
-    &:hover img {
-      background: rgba(255, 255, 255, 1);
-      transform: scale(1.1);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+    a {
+      color: $text-color;
     }
-    
-    // Hide container when image is missing
-    &:empty {
+  }
+
+  .lane-education {
+    text-align: right;
+
+    .lane-org img {
+      float: right;
+      margin: 0 0 0.1rem 0.35rem;
+    }
+  }
+
+  // On the narrowest phones the names need the logo's room
+  @media only screen and (max-width: 359.98px) {
+    .lane-org img {
       display: none;
     }
   }
 
-  .timeline-logo-left {
-    position: absolute;
-    top: 0;
-    right: calc(50% + 1rem);
-    z-index: 10;
-    
-    img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 6px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: all 0.3s ease;
-      
-      // Hide broken images gracefully
-      &[src=""], &:not([src]) {
-        display: none;
-      }
-    }
-    
-    &:hover img {
-      background: rgba(255, 255, 255, 1);
-      transform: scale(1.1);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    }
-    
-    // Hide container when image is missing
-    &:empty {
-      display: none;
-    }
-  }
-
-  .time-wrapper {
-    color: $text-color;
+  .lane-role {
+    color: rgba($text-color, 0.85);
     display: block;
-    line-height: 0.5rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
     margin-top: 0.3rem;
   }
 
-  .time {
-    background: $bg-color;
-    border-radius: 0.5rem;
-    display: inline-block;
-    padding: .6rem;
+  .lane-award {
+    color: $award-color;
+    display: block;
+    font-size: 0.74rem;
+    font-weight: $font-weight-strong;
+    line-height: 1.35;
+    margin-top: 0.2rem;
   }
 
-  .desc {
-    background: $bg-color;
-    border-radius: 1rem;
-    margin: 1em 0 0 0;
-    padding: 0.75em;
-    text-align: center;
+  a.lane-award {
+    text-decoration-color: rgba($award-color, 0.5);
+    text-decoration-line: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $award-color;
+    }
+  }
+
+  .lane-date {
+    color: rgba($text-color, 0.6);
+    display: block;
+    font-family: $font-family-numbers;
+    font-size: 0.74rem;
+    margin-top: 0.3rem;
   }
 }
 
@@ -2112,6 +2451,8 @@ input[type="radio"]:checked + .filter-button {
     right: auto;
     transform: translateX(-50%);
     max-width: calc(100vw - 4rem);
+    // Size to the links: with left: 50%, the default width stops at half the window
+    width: max-content;
   }
 
   .layout {
@@ -2165,71 +2506,6 @@ input[type="radio"]:checked + .filter-button {
     div[skill-weight="5"] {
       font-size: 5rem;
       line-height: 4rem;
-    }
-  }
-
-  .timeline-wrapper {
-    .timeline {
-      margin: 0 auto;
-      width: 39.25rem;
-    }
-
-    .timeline li:after {
-      clear: both;
-      content: "";
-      display: block;
-    }
-
-    .direction-l {
-      float: left;
-      text-align: right;
-      width: 18.5rem;
-
-      .hexagon {
-        left: auto;
-        right: -1.6rem;
-        top: 0.4rem;
-      }
-
-      .flag-wrapper {
-        display: inline-block;
-        text-align: right;
-      }
-
-      .time-wrapper {
-        float: left;
-        margin-top: -0.1rem;
-      }
-
-      .desc {
-        text-align: right;
-      }
-    }
-
-    .direction-r {
-      float: right;
-      text-align: left;
-      width: 18.5rem;
-
-      .hexagon {
-        left: -1.6rem;
-        right: auto;
-        top: 0.4rem;
-      }
-
-      .flag-wrapper {
-        display: inline-block;
-        text-align: left;
-      }
-
-      .time-wrapper {
-        float: right;
-        margin-top: -0.1rem;
-      }
-
-      .desc {
-        text-align: left;
-      }
     }
   }
 
@@ -2300,20 +2576,6 @@ input[type="radio"]:checked + .filter-button {
     }
   }
 
-  .timeline-wrapper {
-    .timeline {
-      width: 49rem;
-    }
-
-    .direction-l {
-      width: 23.35rem;
-    }
-
-    .direction-r {
-      width: 23.35rem;
-    }
-  }
-
   .projects-wrapper {
     > * {
       width: calc(50% - 0.5rem);
@@ -2327,19 +2589,20 @@ input[type="radio"]:checked + .filter-button {
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    max-width: 600px;
+    // Keep clear of the name in the top-left corner on both sides
+    max-width: calc(100vw - 36rem);
     padding: 0.75rem;
-    
+
     .nav-arrow {
       width: 40px;
       height: 40px;
     }
-    
+
     .nav-menu {
-      gap: 1.25rem;
-      
+      gap: 0.6rem;
+
       a {
-        padding: 0.75rem 1.5rem;
+        padding: 0.6rem 0.9rem;
         font-size: 1rem;
       }
     }
@@ -2351,20 +2614,6 @@ input[type="radio"]:checked + .filter-button {
 
   #skills .filter-button {
     width: 30%;
-  }
-
-  .timeline-wrapper {
-    .timeline {
-      width: 58rem;
-    }
-
-    .direction-l {
-      width: 27.9rem;
-    }
-
-    .direction-r {
-      width: 27.9rem;
-    }
   }
 
   .projects-wrapper {

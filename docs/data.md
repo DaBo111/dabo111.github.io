@@ -23,7 +23,7 @@ Example of a project:
 ## skills-frameworks.yml
 
 * `name`: Name of your framework
-* `weight`: Describes how good you know the framework - values from 1 up to 5
+* `weight`: Describes how good you know the framework - values from 1 up to 5 (a half such as 2.5 shows a half dot)
 
 Example of a framework:
 
@@ -35,7 +35,7 @@ Example of a framework:
 ## skills-languages.yml
 
 * `name`: Name of your programming language
-* `weight`: Describes how good you know the language - values from 1 up to 5
+* `weight`: Describes how good you know the language - values from 1 up to 5 (a half such as 2.5 shows a half dot)
 
 Example of a language:
 
@@ -47,7 +47,7 @@ Example of a language:
 ## skills-tools.yml
 
 * `name`: Name of your dev tool
-* `weight`: Describes how good you know the tool - values from 1 up to 5
+* `weight`: Describes how good you know the tool - values from 1 up to 5 (a half such as 2.5 shows a half dot)
 
 Example of a dev tool:
 
@@ -58,24 +58,65 @@ Example of a dev tool:
 
 ## timeline.yml
 
-* `title`: Name of your timeline entry, university or work place
-* `title-url`: Link to your timeline entry, university or work place
-* `date`: Time span
-* `subtitle`: The description under the title
-* `tags`: List of tags you want to associate with the entry
-* `timeline-side`: The side on which you want to display the entry - left or right
+One entry per organisation, newest first. On desktop and tablets (768px wide and up), each entry is a card on a vertical rail. On phones, the roles are split into two lanes (education and experience) along a shared time axis, newest at the top. Each phone card stretches over the months from its role's `from` to its `to`, so roles in the same lane should not overlap in time. Roles of one organisation with the same lane, `from` and `to` share a card. A very short role takes a little more height than its share of the axis, so its text fits.
+
+* `name`: Name of the university or work place
+* `short`: Shorter name for the narrow phone cards (optional, defaults to `name`)
+* `url`: Link for the name
+* `also`: Other organisations shown next to the name, each with a `name` and `url` (optional)
+* `logo`: Path to a logo image, relative to `assets/img/` (optional)
+* `date`: Overall time span, shown in the card header
+* `tags`: List of keywords shown at the bottom of the desktop card
+* `roles`: What you did there, in the order you want them listed. Each role has:
+  * `title`: Role or degree
+  * `topic`: What it was about, shown after the title on desktop (optional)
+  * `short`: Shorter title for phones (optional, defaults to `title`)
+  * `type`: `education` or `experience`, which picks the lane on phones
+  * `from`: First month, as `"YYYY-MM"` in quotes, where the card starts on the phone time axis
+  * `to`: Last month as `"YYYY-MM"`, or `present` (optional, defaults to `present`)
+  * `date`: Time span of this role as text, shown when the entry has several roles (optional)
+  * `awards`: Awards for this role, shown as gold badges (optional). Each is either a short name, or a `name` with a `url` to make the badge a link
+  * `details`: An extra line shown on desktop only (optional)
 
 Example of a timeline entry:
 
 ```yml
-- title: airbnb
-  title-url: https://example.com/
+- name: airbnb
+  url: https://example.com/
+  logo: "airbnb-logo.svg"
   date: Sep 2019 - Present
-  subtitle: Fullstack Developer
   tags:
-    - tag: React
-    - tag: Javascript
-    - tag: Ruby
-    - tag: Rails
-  timeline-side: right
+    - React
+    - Ruby
+  roles:
+    - title: Fullstack Developer
+      topic: Payments team
+      type: experience
+      from: "2019-09"
+      to: present
+```
+
+## awards.yml
+
+Honours and awards, shown as gold cards at the end of the About section, newest first. The section only appears when the file has at least one entry. To also show an award as a badge in Education & Experience, add its short name to the matching role's `awards` list in `timeline.yml`.
+
+* `name`: Name of the award
+* `url`: Page about the award, such as an announcement of the winners (optional)
+* `link_text`: The part of `name` that links to `url` (optional, defaults to the whole name)
+* `issuer`: Who gave it
+* `issuer_url`: Link for the issuer (optional)
+* `year`: Year received
+* `icon`: An emoji shown on the card (optional, defaults to 🏆)
+* `description`: One sentence on what it was for (optional)
+
+Example of an award:
+
+```yml
+- name: Example Prize
+  url: https://example.com/prize-winners
+  issuer: Example University
+  issuer_url: https://example.com/
+  year: 2024
+  icon: "🏆"
+  description: For outstanding results in the first year.
 ```

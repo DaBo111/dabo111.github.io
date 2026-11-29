@@ -11,11 +11,17 @@
 - name : Prolog
   weight: 5
 
-- name: Ocaml
+- name: OCaml
   weight: 5
+
+- name: Rocq
+  weight: 4
 
 - name: SPARQL
   weight: 4
 
-- name: SQL 
+- name: SQL
   weight: 4
+
+- name: Assembly (x86)
+  weight: 3

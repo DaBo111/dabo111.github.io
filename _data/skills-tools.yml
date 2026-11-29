@@ -16,3 +16,6 @@
 
 - name: SLURM
   weight: 4
+
+- name: MLflow
+  weight: 4
