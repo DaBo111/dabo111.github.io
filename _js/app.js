@@ -472,9 +472,16 @@ function initLanguageSwitch() {
     }
   });
 
-  // Keep the visitor's place: open the other language at the current section
+  // Remember the choice: the English home page then opens this language instead
+  // of guessing from the browser. Also keep the visitor's place: open the other
+  // language at the current section.
   switcher.querySelectorAll('.lang-menu a').forEach(link => {
     link.addEventListener('click', function() {
+      try {
+        localStorage.setItem('site-lang', this.getAttribute('data-lang'));
+      } catch (e) {
+        // Storage can be unavailable (private browsing); the switch still works
+      }
       const active = document.querySelector('.nav-link.active');
       const hash = active ? active.getAttribute('href') : '';
       this.href = this.href.split('#')[0] + hash;

@@ -133,6 +133,8 @@ Example of an award:
 
 The site exists in English (`/`), French (`/fr/`), Chinese (`/zh/`) and Vietnamese (`/vi/`). Each language is a page (`index.html`, `fr/index.html`, `zh/index.html`, `vi/index.html`) that sets `lang` in its front matter, and a button at the bottom left switches between them, keeping the section you are reading.
 
+The English home page also picks a language by itself: if the visitor chose one with the button before (stored in the browser's `localStorage` as `site-lang`), it opens that one; otherwise it looks only at the browser's first language, and stays in English if the site doesn't have it. Links to `/fr/`, `/zh/` and `/vi/` always open as they are.
+
 * `_data/i18n.yml` holds the interface text of each language: navigation, section titles, buttons, the bug-report form, month names and date format, and the translations of tags, project categories and language names. Placeholders between percent signs, like `%name%`, are filled in by the templates.
 * The English About text, contact text and description stay in `_config.yml`; the other languages override them in `_data/i18n.yml`. The landing greeting ("Bienvenue! Welcome to ...") and the typed messages under it stay the same in every language.
 * Content in the other data files is translated in place, with an `i18n` map on each item. Anything missing falls back to English. For example, in `projects.yml`:

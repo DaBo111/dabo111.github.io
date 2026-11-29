@@ -10,6 +10,27 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if lang == 'en' %}
+  {%- capture lang_paths %}{% for pair in site.data.i18n %}{{ pair[0] | jsonify }}: {{ pair[1].path | prepend: site.baseurl | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+  <!-- English home page only: open the visitor's language if the site has it.
+       A language picked with the language button wins (stored by app.js);
+       otherwise only the browser's first language counts, and anything the
+       site doesn't have stays in English. -->
+  <script>
+    (function () {
+      var paths = { {{ lang_paths }} };
+      var target = null;
+      try { target = localStorage.getItem('site-lang'); } catch (e) {}
+      if (!target || !paths[target]) {
+        var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+        target = String(first).toLowerCase().split('-')[0];
+      }
+      if (paths[target] && target !== 'en') {
+        window.location.replace(paths[target] + window.location.hash);
+      }
+    })();
+  </script>
+  {%- endif %}
 
   <title>{{ site.title }}</title>
     <meta name="description" content="{{ site_description }}">
@@ -148,7 +169,7 @@
       <ul class="lang-menu">
         {%- for pair in site.data.i18n %}
           {%- assign L = pair[1] %}
-          <li><a href="{{ L.path | prepend: site.baseurl }}" hreflang="{{ L.html_lang }}" lang="{{ L.html_lang }}"{% if pair[0] == lang %} class="active" aria-current="page"{% endif %}>{{ L.name }}</a></li>
+          <li><a href="{{ L.path | prepend: site.baseurl }}" data-lang="{{ pair[0] }}" hreflang="{{ L.html_lang }}" lang="{{ L.html_lang }}"{% if pair[0] == lang %} class="active" aria-current="page"{% endif %}>{{ L.name }}</a></li>
         {%- endfor %}
       </ul>
     </details>
