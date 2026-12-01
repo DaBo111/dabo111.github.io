@@ -49,6 +49,8 @@ en:
     months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
   research:
     all_years: All Years
+    all_venues: All
+    no_match: No publications match these filters.
     preprint: Preprint
     conference: Conference
     journal: Journal
@@ -144,6 +146,8 @@ fr:
     months: [janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
   research:
     all_years: Toutes les années
+    all_venues: Tous
+    no_match: Aucune publication ne correspond à ces filtres.
     preprint: Prépublication
     conference: Conférence
     journal: Revue
@@ -266,6 +270,8 @@ zh:
     months: [1月, 2月, 3月, 4月, 5月, 6月, 7月, 8月, 9月, 10月, 11月, 12月]
   research:
     all_years: 全部年份
+    all_venues: 全部
+    no_match: 没有符合筛选条件的论文。
     preprint: 预印本
     conference: 会议论文
     journal: 期刊论文
@@ -388,6 +394,8 @@ vi:
     months: [Th1, Th2, Th3, Th4, Th5, Th6, Th7, Th8, Th9, Th10, Th11, Th12]
   research:
     all_years: Tất cả các năm
+    all_venues: Tất cả
+    no_match: Không có bài báo nào khớp với bộ lọc này.
     preprint: Preprint
     conference: Hội nghị
     journal: Tạp chí

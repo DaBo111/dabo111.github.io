@@ -489,56 +489,73 @@ function initLanguageSwitch() {
   });
 }
 
-/* Research Year Filtering */
+/* Research Filtering (year and venue, combined) */
 
 function initResearchFiltering() {
-  const filterButtons = document.querySelectorAll('.research-filters .filter-btn');
+  const yearButtons = document.querySelectorAll('.research-filters .filter-btn[data-year]');
+  const venueButtons = document.querySelectorAll('.research-filters .filter-btn[data-venue]');
   const researchItems = document.querySelectorAll('.research-item');
-  
-  if (filterButtons.length === 0 || researchItems.length === 0) {
+  const noMatch = document.querySelector('.research-no-match');
+
+  if ((yearButtons.length === 0 && venueButtons.length === 0) || researchItems.length === 0) {
     return; // No research filtering needed
   }
-  
-  filterButtons.forEach(button => {
-    button.addEventListener('click', function() {
-      const selectedYear = this.getAttribute('data-year');
-      
-      // Update active button
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      this.classList.add('active');
-      
-      // Filter research items
-      researchItems.forEach(item => {
-        const itemYear = item.getAttribute('data-year');
-        
-        if (selectedYear === 'all' || itemYear === selectedYear) {
-          item.style.display = ''; // back to the card's own CSS display
-          item.classList.remove('hidden');
-          // Re-trigger AOS animation
-          if (item.getAttribute('data-aos')) {
-            item.classList.add('aos-animate');
-          }
-        } else {
-          item.style.display = 'none';
-          item.classList.add('hidden');
+
+  const selected = { year: 'all', venue: 'all' };
+
+  function applyFilters() {
+    let shown = 0;
+    researchItems.forEach(item => {
+      const yearOk = selected.year === 'all' || item.getAttribute('data-year') === selected.year;
+      const venueOk = selected.venue === 'all' || item.getAttribute('data-venue') === selected.venue;
+
+      if (yearOk && venueOk) {
+        shown++;
+        item.style.display = ''; // back to the card's own CSS display
+        item.classList.remove('hidden');
+        // Re-trigger AOS animation
+        if (item.getAttribute('data-aos')) {
+          item.classList.add('aos-animate');
         }
-      });
+      } else {
+        item.style.display = 'none';
+        item.classList.add('hidden');
+      }
     });
-  });
-  
-  // Default year comes from research_default_year in _config.yml ("all" or a year);
-  // fall back to the latest year when it is not set
-  const filtersContainer = document.querySelector('.research-filters');
-  let defaultYear = filtersContainer && filtersContainer.getAttribute('data-default-year');
-  if (!defaultYear) {
-    const yearButtons = Array.from(filterButtons).filter(btn => btn.getAttribute('data-year') !== 'all');
-    defaultYear = Math.max(...yearButtons.map(btn => parseInt(btn.getAttribute('data-year')) || 0));
+    if (noMatch) {
+      noMatch.style.display = shown === 0 ? '' : 'none';
+    }
   }
 
-  const defaultButton = document.querySelector('.research-filters [data-year="' + defaultYear + '"]');
-  
+  function bindGroup(buttons, key) {
+    buttons.forEach(button => {
+      button.addEventListener('click', function() {
+        buttons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        selected[key] = this.getAttribute('data-' + key);
+        applyFilters();
+      });
+    });
+  }
+
+  bindGroup(yearButtons, 'year');
+  bindGroup(venueButtons, 'venue');
+
+  // Default year comes from research_default_year in _config.yml ("all" or a year);
+  // fall back to the latest year when it is not set
+  const yearFilters = document.querySelector('.research-filters[data-default-year]');
+  let defaultYear = yearFilters && yearFilters.getAttribute('data-default-year');
+  if (!defaultYear) {
+    const years = Array.from(yearButtons).filter(btn => btn.getAttribute('data-year') !== 'all');
+    defaultYear = Math.max(...years.map(btn => parseInt(btn.getAttribute('data-year')) || 0));
+  }
+
+  const defaultButton = Array.from(yearButtons).find(btn => btn.getAttribute('data-year') === String(defaultYear));
+
   if (defaultButton) {
     defaultButton.click();
+  } else {
+    applyFilters();
   }
 }
 

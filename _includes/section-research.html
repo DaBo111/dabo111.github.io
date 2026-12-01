@@ -15,17 +15,35 @@
       {% endif %}
     </div>
   {% endif %}
+
+  {% comment %} Venue filter: one button per venue series (venue_short, or venue) {% endcomment %}
+  {% assign research_venues = "" | split: "" %}
+  {% for project in site.data.projects %}
+    {% assign venue_key = project.venue_short | default: project.venue %}
+    {% if venue_key %}{% assign research_venues = research_venues | push: venue_key %}{% endif %}
+  {% endfor %}
+  {% assign research_venues = research_venues | uniq | sort_natural %}
+  {% if research_venues.size > 1 %}
+    <div class="research-filters venue-filters" data-aos="fade-down">
+      <button class="filter-btn neumorphism-button active" data-venue="all">{{ t.research.all_venues }}</button>
+      {% for venue in research_venues %}
+        <button class="filter-btn neumorphism-button" data-venue="{{ venue | escape }}">{{ venue }}</button>
+      {% endfor %}
+    </div>
+  {% endif %}
   
   <div class="projects-wrapper">
-    {% comment %} Simple sort by year only to avoid Liquid errors {% endcomment %}
+    {% comment %} Newest year first. group_by keeps file order inside each year
+       (a plain sort by year does not, as Ruby's sort is not stable). {% endcomment %}
     {% if site.data.projects and site.data.projects.size > 0 %}
-      {% assign sorted_projects = site.data.projects | sort: 'year' | reverse %}
+      {% assign year_groups = site.data.projects | group_by: 'year' | sort: 'name' | reverse %}
     {% else %}
-      {% assign sorted_projects = false %}
+      {% assign year_groups = false %}
     {% endif %}
     
-    {% if sorted_projects and sorted_projects.size > 0 %}
-      {% for project in sorted_projects %}
+    {% if year_groups and year_groups.size > 0 %}
+      {% for year_group in year_groups %}
+      {% for project in year_group.items %}
       {%- comment %} Fields in this page's language, falling back to English {% endcomment -%}
       {%- assign tr = project.i18n[lang] -%}
       {%- assign project_name = tr.name | default: project.name -%}
@@ -39,7 +57,7 @@
         {%- assign word_count = project_descr | number_of_words -%}
         {%- if word_count > 25 %}{% assign desc_long = true %}{% else %}{% assign desc_long = false %}{% endif -%}
       {%- endif %}
-      <div class="project neumorphism-card research-item" data-year="{{ project.year | default: 'unknown' }}" data-aos="zoom-in-down">
+      <div class="project neumorphism-card research-item" data-year="{{ project.year | default: 'unknown' }}" data-venue="{{ project.venue_short | default: project.venue | escape }}" data-aos="zoom-in-down">
         <!-- Top left: Icon, Type, Venue -->
         <div class="research-header">
           <div class="publication-info">
@@ -109,7 +127,11 @@
           </div>
         {% endif %}
       </div>
+      {% endfor %}
     {% endfor %}
+      <div class="coming-soon-text research-no-match" style="display: none;">
+        <p>{{ t.research.no_match }}</p>
+      </div>
     {% else %}
       <!-- No research projects available -->
       <div class="coming-soon-text">

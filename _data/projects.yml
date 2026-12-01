@@ -4,40 +4,61 @@
 # > doi: DOI without the https://doi.org/ prefix (optional) - shown as "DOI"
 # > appendix: Link to supplementary material (optional) - shown as "Appendix"
 # > type: Type of publication - "preprint", "conference", "journal" or "under_review"
-# > year: Publication year (YYYY format)
+# > year: Publication year (YYYY format). Newest year first; within a year, entries
+#   are shown in the order they appear in this file.
 # > month: Publication month (MM format, optional - for more precise sorting)
 # > venue: Conference/Journal name (optional)
+# > venue_short: Series name for the venue filter, e.g. "AAAI" (optional, defaults
+#   to venue). Use the same value across years so one button covers every edition.
 # > authors: List of authors (optional)
 # > tags: List of research areas/technologies (translated in _data/i18n.yml)
 # > i18n: Translations of name and descr, per language (fr, zh, vi). Published
 #   paper titles are left in English.
 #
 
-- name: "Model Checking of Multi-Agent Systems and Stochastic Games (2 papers)"
-  descr: "Two papers on model checking of multi-agent systems and stochastic games, under double-blind review at AAAI-27. Titles and preprints will follow after the review."
-  type: "under_review"
-  year: 2026
+- name: "Model Checking Natural Strategies with Stochastic Transitions and Asymmetric Beliefs"
+  descr: "Accepted at AAAI-27. Preprint coming soon."
+  type: "conference"
+  year: 2027
   venue: "AAAI-27"
+  venue_short: "AAAI"
+  authors: ["Dat Nguyen Tien Hoang", "Chunyan Mu", "Vadim Malvone"]
   tags:
     - tag: Model Checking
     - tag: Multi-Agent Systems
-    - tag: Stochastic Games
+    - tag: Stochastic Logics
   i18n:
     fr:
-      name: "Model checking des systèmes multi-agents et des jeux stochastiques (2 articles)"
-      descr: "Deux articles sur le model checking des systèmes multi-agents et des jeux stochastiques, en cours d'évaluation en double aveugle à AAAI-27. Les titres et les prépublications seront communiqués à l'issue de l'évaluation."
+      descr: "Accepté à AAAI-27. Prépublication à venir."
     zh:
-      name: "多智能体系统与随机博弈的模型检测（2 篇论文）"
-      descr: "两篇关于多智能体系统与随机博弈模型检测的论文，正在 AAAI-27 进行双盲评审。标题和预印本将在评审结束后公布。"
+      descr: "已被 AAAI-27 录用。预印本即将发布。"
     vi:
-      name: "Model checking cho hệ đa tác tử và trò chơi ngẫu nhiên (2 bài báo)"
-      descr: "Hai bài báo về model checking cho hệ đa tác tử và trò chơi ngẫu nhiên, đang được phản biện kín hai chiều (double-blind) tại AAAI-27. Tiêu đề và preprint sẽ được công bố sau khi có kết quả phản biện."
+      descr: "Được chấp nhận tại AAAI-27. Preprint sẽ sớm được công bố."
+
+- name: "Reasoning about Hierarchical Bounded-rationality in Multi-agent Systems"
+  descr: "Accepted at AAAI-27. Preprint coming soon."
+  type: "conference"
+  year: 2027
+  venue: "AAAI-27"
+  venue_short: "AAAI"
+  authors: ["Chunyan Mu", "Dat Nguyen Tien Hoang", "Vadim Malvone"]
+  tags:
+    - tag: Multi-Agent Systems
+    - tag: Formal Methods
+  i18n:
+    fr:
+      descr: "Accepté à AAAI-27. Prépublication à venir."
+    zh:
+      descr: "已被 AAAI-27 录用。预印本即将发布。"
+    vi:
+      descr: "Được chấp nhận tại AAAI-27. Preprint sẽ sớm được công bố."
 
 - name: "Runtime Verification of Multi-Agent Systems"
   descr: "One paper on runtime verification of multi-agent systems, under double-blind review at AAMAS 2027. Title and preprint will follow after the review."
   type: "under_review"
   year: 2026
   venue: "AAMAS 2027"
+  venue_short: "AAMAS"
   tags:
     - tag: Runtime Verification
     - tag: Multi-Agent Systems
@@ -61,6 +82,7 @@
   year: 2025
   month: 7
   venue: "WIVACE 2024 · CCIS vol. 2532, Springer"
+  venue_short: "WIVACE"
   authors: ["Dat Nguyen Tien Hoang", "Nicolas Cambier"]
   tags:
     - tag: Swarm Intelligence
